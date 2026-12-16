@@ -25,7 +25,7 @@ export function MediaImage({
     className: cn("object-cover", className),
     priority,
     sizes,
-    unoptimized: src.startsWith("/api/"),
+    unoptimized: src.startsWith("/api/") || src.startsWith("https://") || src.startsWith("http://"),
   } satisfies Partial<ImageProps>;
   if (fill) return <Image {...imageProps} alt={alt} fill />;
   return <Image {...imageProps} alt={alt} width={1200} height={1600} />;

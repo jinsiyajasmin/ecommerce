@@ -5,6 +5,12 @@
 [build.environment]
   NODE_VERSION = "22"
 
+[images]
+  remote_images = [
+    "https://images\\.unsplash\\.com/.*",
+    "https://res\\.cloudinary\\.com/.*",
+  ]
+
 [[headers]]
   for = "/*"
   [headers.values]
