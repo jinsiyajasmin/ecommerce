@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aurelle
 
-## Getting Started
+Aurelle is a fashion storefront with a separate admin studio. Customers browse products, keep a cart, and place cash-on-delivery orders. Admins manage the catalogue, images, orders, and storefront copy.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Server Components, Server Actions)
+- TypeScript, Tailwind CSS, React Hook Form, Zod
+- PostgreSQL with Prisma 7
+- Admin sessions stored in the database (hashed passwords, httpOnly cookie)
+- Images on Cloudinary when configured, otherwise Netlify Blobs in production and `public/uploads` locally
+
+## Local setup
+
+1. Install dependencies.
+
+```bash
+npm install
+```
+
+2. Create a PostgreSQL database and copy the environment file.
+
+```bash
+cp .env.example .env
+```
+
+Set `DATABASE_URL` to your database. Generate `AUTH_SECRET` with `openssl rand -base64 32`, and set `ADMIN_EMAIL`, `ADMIN_NAME`, and `ADMIN_PASSWORD`. Those admin values are read only by the seed script.
+
+3. Apply migrations and seed the catalogue plus the first admin.
+
+```bash
+npm run db:setup
+```
+
+The seed creates categories, sample products, store settings, and one admin only when they do not already exist. Running it again does not reset the admin password or overwrite products you have edited.
+
+4. Start the site.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The admin studio is at [http://localhost:3000/admin](http://localhost:3000/admin).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Admin
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Sign in with the email and password from `.env`. Both `ADMIN` and `SUPER_ADMIN` can manage the store. The seed creates a `SUPER_ADMIN`.
 
-## Learn More
+From the studio you can:
 
-To learn more about Next.js, take a look at the following resources:
+- Create and edit categories, including images and display order
+- Upload product images, set the primary image, reorder, and remove them
+- Create products with sizes, colours, stock, prices, and storefront flags
+- Review orders, change fulfilment status, and mark cash as collected
+- Update the announcement, hero, shipping fee, footer, and contact details
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Marking an order **Delivered** does not mark the cash as collected. Collection is a separate action.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Checkout
 
-## Deploy on Vercel
+Checkout accepts cash on delivery only. The server recalculates prices and refuses quantities above the stock on hand. A successful order stores a product snapshot, reduces stock in one transaction, and clears the browser cart. Customers can track an order with the order number and the phone number used at checkout. No customer account is required.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Images
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Upload stores files in this order:
+
+1. Cloudinary, when `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` are all set
+2. Netlify Blobs (store `aurelle-images`) when the app is running on Netlify
+3. `public/uploads` during local development
+
+The database stores the image URL and a storage id, not the file bytes. Uploaded images are the ones shown on the storefront. Sample Unsplash URLs are only for the initial seed.
+
+## Deploying on Netlify
+
+The site uses the Next.js runtime on Netlify. `@netlify/plugin-nextjs` is detected automatically; do not pin it.
+
+1. Provision Netlify Database for the site. The build reads `NETLIFY_DB_URL` when it is present, and falls back to `DATABASE_URL`.
+2. Set `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, and the optional Cloudinary variables in the Netlify UI. Do not put secrets in `NEXT_PUBLIC_` variables.
+3. Connect the Git repository. `netlify.toml` runs:
+
+```bash
+prisma generate && prisma migrate deploy && next build
+```
+
+4. After the first database is empty, run the seed once against that database before relying on the public catalogue:
+
+```bash
+DATABASE_URL="your-netlify-database-url" npm run db:seed
+```
+
+Use the connection string from the Netlify database dashboard. Do not commit it. Later catalogue edits from the admin studio refresh the cached pages immediately.
+
+Preview databases are branched by Netlify. A preview deploy can overwrite blob objects that share keys with production if both use the same blob store. Prefer Cloudinary when previews and production must keep separate image files.
+
+## Scripts
+
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Local development |
+| `npm run build` | Generate the Prisma client and build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript |
+| `npm test` | Commerce helper tests |
+| `npm run db:migrate` | Create a local Prisma migration |
+| `npm run db:deploy` | Apply committed migrations |
+| `npm run db:seed` | Seed missing catalogue data and the first admin |
+
+## Security notes
+
+Admin routes check a database session. The edge proxy only checks that a session cookie exists. Rate limits apply to sign-in, checkout, order tracking, and uploads. Order confirmation pages accept a signed cookie or a later lookup by order number and phone.

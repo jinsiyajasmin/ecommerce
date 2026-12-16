@@ -1,0 +1,264 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AdminRole {
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum Department {
+  MEN
+  WOMEN
+  UNISEX
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  COD
+}
+
+enum PaymentStatus {
+  PENDING
+  COLLECTED
+}
+
+model Admin {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  role         AdminRole      @default(ADMIN)
+  sessions     AdminSession[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  adminId   String
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id           String     @id @default(cuid())
+  name         String
+  slug         String     @unique
+  description  String?
+  imageUrl     String?
+  imagePublicId String?
+  department   Department @default(UNISEX)
+  displayOrder Int        @default(0)
+  isActive     Boolean    @default(true)
+  products     Product[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([isActive, displayOrder])
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  name             String
+  slug             String           @unique
+  sku              String           @unique
+  shortDescription String?
+  description      String           @db.Text
+  details          String?          @db.Text
+  shippingInfo     String?          @db.Text
+  categoryId       String
+  category         Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  sellingPrice     Decimal          @db.Decimal(10, 2)
+  originalPrice    Decimal?         @db.Decimal(10, 2)
+  stockQuantity    Int              @default(0)
+  isFeatured       Boolean          @default(false)
+  isNewArrival     Boolean          @default(false)
+  isBestseller     Boolean          @default(false)
+  isActive         Boolean          @default(true)
+  metaTitle        String?
+  metaDescription  String?
+  images           ProductImage[]
+  variants         ProductVariant[]
+  orderItems       OrderItem[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([categoryId])
+  @@index([isActive, createdAt])
+  @@index([isFeatured])
+  @@index([isNewArrival])
+  @@index([isBestseller])
+  @@index([sellingPrice])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  publicId  String?
+  alt       String?
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([productId, sortOrder])
+}
+
+model ProductVariant {
+  id            String   @id @default(cuid())
+  productId     String
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size          String   @default("")
+  color         String   @default("")
+  colorHex      String?
+  sku           String   @unique
+  stockQuantity Int      @default(0)
+  priceOverride Decimal? @db.Decimal(10, 2)
+  isActive      Boolean  @default(true)
+
+  @@unique([productId, size, color])
+  @@index([productId])
+  @@index([size])
+  @@index([color])
+}
+
+model Customer {
+  id        String    @id @default(cuid())
+  name      String
+  phone     String    @unique
+  email     String?
+  addresses Address[]
+  orders    Order[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([email])
+}
+
+model Address {
+  id           String   @id @default(cuid())
+  customerId   String
+  customer     Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  fullName     String
+  phone        String
+  house        String
+  street       String
+  city         String
+  state        String
+  pinCode      String
+  instructions String?
+  orders       Order[]
+  createdAt    DateTime @default(now())
+
+  @@index([customerId])
+  @@index([phone])
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  orderNumber   String        @unique
+  customerId    String
+  customer      Customer      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  addressId     String
+  address       Address       @relation(fields: [addressId], references: [id], onDelete: Restrict)
+  status        OrderStatus   @default(PENDING)
+  paymentMethod PaymentMethod @default(COD)
+  paymentStatus PaymentStatus @default(PENDING)
+  subtotal      Decimal       @db.Decimal(10, 2)
+  shippingFee   Decimal       @db.Decimal(10, 2)
+  discount      Decimal       @default(0) @db.Decimal(10, 2)
+  total         Decimal       @db.Decimal(10, 2)
+  notes         String?
+  items         OrderItem[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+  @@index([paymentStatus])
+  @@index([createdAt])
+  @@index([customerId])
+}
+
+model OrderItem {
+  id                String   @id @default(cuid())
+  orderId           String
+  order             Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId         String?
+  product           Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variantId         String?
+  productName       String
+  productSlug       String
+  imageUrl          String?
+  size              String   @default("")
+  color             String   @default("")
+  sku               String
+  quantity          Int
+  unitPrice         Decimal  @db.Decimal(10, 2)
+  originalUnitPrice Decimal? @db.Decimal(10, 2)
+  lineTotal         Decimal  @db.Decimal(10, 2)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model StoreSettings {
+  id                    String   @id @default("default")
+  storeName             String
+  storeDescription      String
+  logoUrl               String?
+  logoPublicId          String?
+  contactEmail          String
+  phone                 String
+  address               String
+  announcement          String
+  announcementEnabled   Boolean  @default(true)
+  heroImageUrl          String
+  heroImagePublicId     String?
+  heroHeading           String
+  heroDescription       String
+  heroPrimaryLabel      String
+  heroPrimaryHref       String
+  heroSecondaryLabel    String
+  heroSecondaryHref     String
+  promoImageUrl         String
+  promoImagePublicId    String?
+  promoHeading          String
+  promoDescription      String
+  promoButtonLabel      String
+  promoButtonHref       String
+  shippingFee           Decimal  @db.Decimal(10, 2)
+  freeShippingThreshold Decimal  @db.Decimal(10, 2)
+  instagramUrl          String   @default("")
+  facebookUrl           String   @default("")
+  pinterestUrl          String   @default("")
+  footerAbout           String
+  updatedAt             DateTime @updatedAt
+}
+
+model RateLimitEvent {
+  id        String   @id @default(cuid())
+  key       String
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
