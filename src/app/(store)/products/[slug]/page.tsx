@@ -6,6 +6,7 @@ import { Gallery } from "@/components/store/gallery";
 import { ProductGrid, PurchaseControls } from "@/components/store/product-card";
 import { getProduct, getRelatedProducts, getSettings, listProductSlugs } from "@/lib/catalog";
 import { staticSlugParams } from "@/lib/commerce";
+import { siteUrl } from "@/lib/site";
 
 export async function generateStaticParams() {
   return staticSlugParams(await listProductSlugs());
@@ -37,7 +38,7 @@ async function ProductScreen({ params }: { params: Promise<{ slug: string }> }) 
   const product = await getProduct(slug);
   if (!product) notFound();
   const [related, settings] = await Promise.all([getRelatedProducts(product.category.slug, product.id), getSettings()]);
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const site = siteUrl();
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",

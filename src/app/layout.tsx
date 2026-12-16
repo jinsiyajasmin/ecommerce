@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { Toaster } from "sonner";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -15,7 +16,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: { default: "Aurelle", template: "%s · Aurelle" },
   description: "Timeless everyday fashion. Discover shirts, dresses, and essentials for a quieter wardrobe.",
   openGraph: { type: "website", siteName: "Aurelle", locale: "en_IN" },

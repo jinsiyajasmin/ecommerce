@@ -75,7 +75,7 @@ The database stores the image URL and a storage id, not the file bytes. Uploaded
 The site uses the Next.js runtime on Netlify. `@netlify/plugin-nextjs` is detected automatically; do not pin it.
 
 1. Provision Netlify Database for the site. The build reads `NETLIFY_DB_URL` when it is present, and falls back to `DATABASE_URL`.
-2. Set `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`, and the optional Cloudinary variables in the Netlify UI. Do not put secrets in `NEXT_PUBLIC_` variables.
+2. Set `AUTH_SECRET` and `NEXT_PUBLIC_SITE_URL` in the Netlify UI. `NEXT_PUBLIC_SITE_URL` must be the public site address, such as `https://your-site.netlify.app`, and must not be marked as a secret. Leave it unset if you prefer; the build uses Netlify’s `URL` instead of `http://localhost:3000`. Optional Cloudinary variables stay unmarked unless you add them. Do not put secrets in `NEXT_PUBLIC_` variables.
 3. Connect the Git repository. `netlify.toml` runs:
 
 ```bash

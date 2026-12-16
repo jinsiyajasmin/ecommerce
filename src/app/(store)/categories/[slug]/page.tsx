@@ -6,6 +6,7 @@ import { ProductGrid } from "@/components/store/product-card";
 import { MediaImage } from "@/components/store/media-image";
 import { getCategory, listCategorySlugs, queryProducts } from "@/lib/catalog";
 import { staticSlugParams } from "@/lib/commerce";
+import { siteUrl } from "@/lib/site";
 
 export async function generateStaticParams() {
   return staticSlugParams(await listCategorySlugs());
@@ -32,7 +33,7 @@ async function CategoryScreen({ params, searchParams }: { params: Promise<{ slug
   const category = await getCategory(slug);
   if (!category) notFound();
   const result = await queryProducts({ q: "", category: slug, department: "", sizes: [], colors: [], sort, page });
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const site = siteUrl();
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
