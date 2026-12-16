@@ -5,10 +5,10 @@ import type { Metadata } from "next";
 import { ProductGrid } from "@/components/store/product-card";
 import { MediaImage } from "@/components/store/media-image";
 import { getCategory, listCategorySlugs, queryProducts } from "@/lib/catalog";
+import { staticSlugParams } from "@/lib/commerce";
 
 export async function generateStaticParams() {
-  const categories = await listCategorySlugs();
-  return categories.map((category) => ({ slug: category.slug }));
+  return staticSlugParams(await listCategorySlugs());
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

@@ -5,8 +5,13 @@ import { PrismaClient, type Department } from "../src/generated/prisma/client";
 import { variantSku } from "../src/lib/commerce";
 import { DEFAULT_SETTINGS, SHIPPING_COPY } from "../src/lib/defaults";
 
+const connectionString = process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
+if (!connectionString) {
+  throw new Error("Set NETLIFY_DB_URL or DATABASE_URL before seeding.");
+}
+
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+  adapter: new PrismaPg({ connectionString }),
 });
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=80`;
@@ -225,29 +230,25 @@ async function main() {
     });
   }
 
-  for (const category of categories) {
-    const existing = await prisma.category.findUnique({ where: { slug: category.slug } });
-    if (!existing) {
+  if ((await prisma.category.count()) === 0) {
+    for (const category of categories) {
       await prisma.category.create({
-        data: {
-          name: category.name,
-          slug: category.slug,
-          description: category.description,
-          imageUrl: category.image,
-          department: category.department,
-          displayOrder: category.displayOrder,
-          isActive: true,
-        },
+      data: {
+        name: category.name,
+        slug: category.slug,
+        description: category.description,
+        imageUrl: category.image,
+        department: category.department,
+        displayOrder: category.displayOrder,
+        isActive: true,
+      },
       });
     }
-  }
 
-  const categoryRows = await prisma.category.findMany();
-  const categoryId = new Map(categoryRows.map((category) => [category.slug, category.id]));
+    const categoryRows = await prisma.category.findMany();
+    const categoryId = new Map(categoryRows.map((category) => [category.slug, category.id]));
 
-  for (const product of products) {
-    const existing = await prisma.product.findUnique({ where: { sku: product.sku } });
-    if (existing) continue;
+    for (const product of products) {
     const category = categoryId.get(product.category);
     if (!category) throw new Error(`Missing category ${product.category}`);
     const variants = product.sizes.flatMap((size) =>
@@ -291,6 +292,7 @@ async function main() {
       },
     });
   }
+  }
 
   const adminCount = await prisma.admin.count();
   if (adminCount === 0) {
@@ -298,7 +300,8 @@ async function main() {
     const password = process.env.ADMIN_PASSWORD;
     const name = process.env.ADMIN_NAME?.trim() || "Store Admin";
     if (!email || !password || password.length < 8) {
-      throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 8 characters) before seeding the first admin.");
+      console.warn("Skipped the admin account. Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 8 characters) to create it.");
+      return;
     }
     await prisma.admin.create({
       data: {

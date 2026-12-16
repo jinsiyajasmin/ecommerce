@@ -79,10 +79,10 @@ The site uses the Next.js runtime on Netlify. `@netlify/plugin-nextjs` is detect
 3. Connect the Git repository. `netlify.toml` runs:
 
 ```bash
-prisma generate && prisma migrate deploy && next build
+prisma generate && prisma migrate deploy && prisma db seed && next build
 ```
 
-4. After the first database is empty, run the seed once against that database before relying on the public catalogue:
+The seed runs on every deploy. It fills the catalogue only when the database has no categories, so later edits are left alone. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in Netlify before the first deploy if you want the seed to create the admin account. You can also run the seed yourself:
 
 ```bash
 DATABASE_URL="your-netlify-database-url" npm run db:seed

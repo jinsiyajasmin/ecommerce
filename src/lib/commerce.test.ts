@@ -9,6 +9,7 @@ import {
   parseShopQuery,
   savingsAmount,
   slugify,
+  staticSlugParams,
   variantSku,
 } from "./commerce";
 
@@ -56,6 +57,11 @@ describe("commerce", () => {
       sort: "price-desc",
       page: 2,
     });
+  });
+
+  it("keeps static params non-empty for an empty catalogue", () => {
+    assert.deepEqual(staticSlugParams([]), [{ slug: "_" }]);
+    assert.deepEqual(staticSlugParams([{ slug: "mens-shirts" }]), [{ slug: "mens-shirts" }]);
   });
 
   it("builds order numbers and variant skus", () => {

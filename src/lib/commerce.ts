@@ -131,6 +131,11 @@ export function createOrderNumber(now = new Date(), randomHex = "") {
   return `AUR-${year}${month}${day}-${suffix}`;
 }
 
+export function staticSlugParams(slugs: { slug: string }[]) {
+  if (slugs.length === 0) return [{ slug: "_" }];
+  return slugs.map((item) => ({ slug: item.slug }));
+}
+
 export function variantSku(productSku: string, size: string, color: string, index = 0) {
   const base = [productSku, size || "OS", color || "STD"]
     .join("-")
