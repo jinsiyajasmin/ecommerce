@@ -5,7 +5,7 @@ import { getActiveCategories } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Collections",
-  description: "Vegetable pickles, non-vegetarian pickles, and combo packs.",
+  description: "Fruit juices, veggie blends, and combo packs.",
   alternates: { canonical: "/collections" },
 };
 

@@ -40,7 +40,7 @@ export async function SiteFooter({ settings, categories }: { settings: SettingsM
         <div>
           <p className="font-semibold">Shop</p>
           <ul className="mt-3 space-y-2 text-white/80">
-            {[...categories, { href: "/shop", label: "All pickles" }].map((link) => (
+            {[...categories, { href: "/shop", label: "All juices" }].map((link) => (
               <li key={link.href}><Link href={link.href} className="hover:underline">{link.label}</Link></li>
             ))}
           </ul>

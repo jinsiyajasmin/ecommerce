@@ -201,7 +201,7 @@ export function ProductCard({ product }: { product: ProductCardModel }) {
 
 export function ProductGrid({ products, columns = 4 }: { products: ProductCardModel[]; columns?: 3 | 4 }) {
   if (!products.length) {
-    return <p className="py-16 text-center text-muted-foreground">No pickles found. Try another search or clear the filters.</p>;
+    return <p className="py-16 text-center text-muted-foreground">No juices found. Try another search or clear the filters.</p>;
   }
   return (
     <div className={`grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 ${columns === 4 ? "lg:grid-cols-4" : ""}`}>

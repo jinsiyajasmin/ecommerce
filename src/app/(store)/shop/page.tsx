@@ -7,8 +7,8 @@ import { getShopFacets, queryProducts } from "@/lib/catalog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "All pickles",
-  description: "Vegetable, fish, prawn, and meat pickles, plus combo packs.",
+  title: "All juices",
+  description: "Fruit juices, veggie blends, and combo packs.",
   alternates: { canonical: "/shop" },
 };
 
@@ -34,7 +34,7 @@ async function ShopScreen({ searchParams }: { searchParams: Promise<Record<strin
     <div className="mx-auto max-w-6xl px-4 py-10 md:px-8">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-display text-4xl">All pickles</h1>
+          <h1 className="font-display text-4xl">All juices</h1>
           <p className="mt-2 text-sm text-muted-foreground">{result.total} {result.total === 1 ? "product" : "products"}</p>
         </div>
         <form action="/shop" className="flex gap-2">
@@ -75,7 +75,7 @@ async function ShopScreen({ searchParams }: { searchParams: Promise<Record<strin
 
 export default function ShopPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
-    <Suspense fallback={<div className="px-8 py-20 text-sm text-muted-foreground">Loading pickles…</div>}>
+    <Suspense fallback={<div className="px-8 py-20 text-sm text-muted-foreground">Loading juices…</div>}>
       <ShopScreen searchParams={searchParams} />
     </Suspense>
   );

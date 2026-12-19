@@ -52,7 +52,7 @@ export default async function HomePage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pt-14 md:px-8">
-        <h2 className="font-display text-3xl">Popular pickles</h2>
+        <h2 className="font-display text-3xl">Popular juices</h2>
         <div className="mt-6"><ProductGrid products={featured} /></div>
         <div className="mt-8 text-center">
           <Link href="/shop" className="inline-flex h-12 items-center rounded-lg bg-foreground px-8 font-semibold text-white hover:bg-foreground/90">View all</Link>

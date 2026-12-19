@@ -10,7 +10,7 @@ import { Field, Input, Textarea } from "@/components/ui/field";
 import { slugify } from "@/lib/commerce";
 import { productSchema, type ProductInput } from "@/lib/validators";
 
-const SIZE_PRESETS = ["200 g", "400 g", "1 kg", "2 × 400 g", "3 × 400 g"];
+const SIZE_PRESETS = ["250 ml", "500 ml", "1 L", "2 × 250 ml", "3 × 250 ml", "6 × 250 ml"];
 
 type ImageValue = { url: string; publicId: string | null; alt: string };
 type ColorValue = { name: string; hex: string };

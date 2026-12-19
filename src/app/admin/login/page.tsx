@@ -9,7 +9,7 @@ async function LoginScreen() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       <div className="hidden bg-primary text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <p className="font-display text-4xl">Aurelle Pickles</p>
+        <p className="font-display text-4xl">Aurelle Juices</p>
         <p className="max-w-sm font-display text-4xl leading-tight">The studio, for the people who run the store.</p>
       </div>
       <div className="flex items-center justify-center px-6 py-16">

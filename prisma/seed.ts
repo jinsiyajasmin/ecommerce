@@ -14,12 +14,12 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString }),
 });
 
-const art = (name: string) => `/pickles/${name}.webp`;
+const art = (name: string) => `/juices/${name}.webp`;
 
 const categories = [
-  { name: "Vegetable Pickles", slug: "vegetable-pickles", image: art("category-vegetable"), description: "Mango, lemon, garlic, and sweeter fruit pickles." },
-  { name: "Non-Veg Pickles", slug: "non-veg-pickles", image: art("category-non-vegetarian"), description: "Fish, prawn, mussels, chicken, and beef." },
-  { name: "Combos", slug: "pickle-combos", image: art("category-combos"), description: "Two or three jars together, for less than buying them one by one." },
+  { name: "Fruit Juices", slug: "fruit-juices", image: art("category-fruit"), description: "Orange, mango, watermelon, and other single-fruit bottles." },
+  { name: "Veggie Blends", slug: "veggie-blends", image: art("category-veggie"), description: "Carrot, beetroot, cucumber, and mint, mixed with fruit." },
+  { name: "Combos", slug: "juice-combos", image: art("category-combos"), description: "Two, three, or six bottles together, for less than buying them one by one." },
 ];
 
 type SeedProduct = {
@@ -40,23 +40,23 @@ type SeedProduct = {
 
 // Sample catalogue. Prices, ingredients, and storage notes are placeholders to edit in the admin studio.
 const products: SeedProduct[] = [
-  { name: "Cut Mango Pickle", slug: "cut-mango-pickle", sku: "AUR-MANGO", category: "vegetable-pickles", image: "cut-mango", sellingPrice: 189, featured: true, best: true, short: "Raw mango in chilli and mustard. Sour, hot, and good with everything.", description: "Firm pieces of raw mango in a red chilli masala with mustard, fenugreek, and curry leaves. Eat it with rice and curd, or alongside a biryani.", ingredients: "Raw mango, sesame oil, chilli powder, salt, garlic, mustard, fenugreek, vinegar, curry leaves." },
-  { name: "Lemon Pickle", slug: "lemon-pickle", sku: "AUR-LEMON", category: "vegetable-pickles", image: "lemon", sellingPrice: 189, featured: true, short: "Soft lemon pieces with a sharp, salty finish.", description: "Lemons left to soften in salt, then mixed with chilli, garlic, and asafoetida. A small spoon is enough for a plate of rice.", ingredients: "Lemon, sesame oil, chilli powder, salt, garlic, green chilli, vinegar, asafoetida, curry leaves." },
-  { name: "Garlic Pickle", slug: "garlic-pickle", sku: "AUR-GARLIC", category: "vegetable-pickles", image: "garlic", sellingPrice: 219, short: "Whole garlic cloves, cooked until mellow.", description: "Whole cloves cooked slowly in sesame oil so they turn soft and slightly sweet, then finished with chilli and a little vinegar.", ingredients: "Garlic, sesame oil, chilli powder, salt, vinegar, jaggery, mustard, fenugreek, curry leaves." },
-  { name: "Tamarind Ginger Pickle", slug: "tamarind-ginger-pickle", sku: "AUR-GINGER", category: "vegetable-pickles", image: "tamarind-ginger", sellingPrice: 219, short: "Puli inji: sweet, sour, and warm with ginger.", description: "The dark ginger and tamarind relish served at a Kerala sadya. Jaggery rounds off the heat.", ingredients: "Ginger, tamarind, jaggery, green chilli, sesame oil, salt, mustard, curry leaves." },
-  { name: "Pineapple Pickle", slug: "pineapple-pickle", sku: "AUR-PINE", category: "vegetable-pickles", image: "pineapple", sellingPrice: 219, short: "Sweet pineapple with a slow chilli heat.", description: "Pineapple pieces cooked down with chilli and mustard. The mildest jar here, and an easy one to start with.", ingredients: "Pineapple, sesame oil, sugar, chilli powder, salt, vinegar, mustard, curry leaves." },
-  { name: "Dates Pickle", slug: "dates-pickle", sku: "AUR-DATES", category: "vegetable-pickles", image: "dates", sellingPrice: 229, short: "Sticky, sweet, and sour. Made for biryani.", description: "Chopped dates in a tamarind and vinegar masala. It is the sweet one on the plate next to a Malabar biryani.", ingredients: "Dates, vinegar, tamarind, garlic, ginger, chilli powder, sesame oil, salt, curry leaves." },
-  { name: "Fish Pickle", slug: "fish-pickle", sku: "AUR-FISH", category: "non-veg-pickles", image: "fish", sellingPrice: 399, featured: true, short: "Fried fish pieces in a vinegar and chilli masala.", description: "Pieces of fish fried firm, then rested in a masala of chilli, garlic, ginger, and vinegar.", ingredients: "Fish, sesame oil, chilli powder, garlic, ginger, vinegar, salt, mustard, fenugreek, curry leaves. Contains fish." },
-  { name: "Prawn Pickle", slug: "prawn-pickle", sku: "AUR-PRAWN", category: "non-veg-pickles", image: "prawn", sellingPrice: 449, featured: true, best: true, short: "Fried prawns with garlic, ginger, and chilli.", description: "Cleaned prawns fried until they have some bite, then mixed into a garlic-heavy masala. Good with plain rice and moru.", ingredients: "Prawns, sesame oil, garlic, ginger, chilli powder, vinegar, salt, mustard, curry leaves. Contains crustaceans." },
-  { name: "Mussels Pickle", slug: "mussels-pickle", sku: "AUR-MUSSEL", category: "non-veg-pickles", image: "mussels", sellingPrice: 549, featured: true, short: "Kallummakkaya, the Malabar coast favourite.", description: "Mussels fried with spices and packed in masala. Chewy, peppery, and hard to find outside north Kerala.", ingredients: "Mussels, sesame oil, chilli powder, pepper, garlic, ginger, vinegar, salt, curry leaves. Contains molluscs." },
-  { name: "Chicken Pickle", slug: "chicken-pickle", sku: "AUR-CHICKEN", category: "non-veg-pickles", image: "chicken", sellingPrice: 479, featured: true, short: "Small boneless pieces, well fried and well spiced.", description: "Boneless chicken cut small and fried, then mixed with a thick masala. Works as a side or straight into a chapati roll.", ingredients: "Chicken, sesame oil, chilli powder, garlic, ginger, garam masala, vinegar, salt, curry leaves." },
-  { name: "Beef Pickle", slug: "beef-pickle", sku: "AUR-BEEF", category: "non-veg-pickles", image: "beef", sellingPrice: 499, featured: true, short: "Dark, peppery beef in a thick masala.", description: "Beef cooked, shredded into small pieces, and fried dark with pepper and garlic before it goes into the jar.", ingredients: "Beef, sesame oil, pepper, chilli powder, garlic, ginger, garam masala, vinegar, salt, curry leaves." },
-  { name: "Everyday Veg Combo", slug: "everyday-veg-combo", sku: "AUR-COMBO-VEG", category: "pickle-combos", image: "combo-veg", pack: "3 × 400 g", sellingPrice: 539, originalPrice: 597, featured: true, short: "Cut mango, lemon, and garlic.", description: "One jar each of cut mango, lemon, and garlic pickle.", ingredients: "See the cut mango, lemon, and garlic pickles for ingredients." },
-  { name: "Seafood Combo", slug: "seafood-combo", sku: "AUR-COMBO-SEA", category: "pickle-combos", image: "combo-seafood", pack: "2 × 400 g", sellingPrice: 769, originalPrice: 848, short: "Fish and prawn.", description: "One jar each of fish and prawn pickle.", ingredients: "See the fish and prawn pickles for ingredients. Contains fish and crustaceans." },
-  { name: "Mixed Combo", slug: "mixed-combo", sku: "AUR-COMBO-MIX", category: "pickle-combos", image: "combo-mixed", pack: "3 × 400 g", sellingPrice: 999, originalPrice: 1117, short: "Chicken, prawn, and cut mango.", description: "One jar each of chicken, prawn, and cut mango pickle.", ingredients: "See the chicken, prawn, and cut mango pickles for ingredients. Contains crustaceans." },
+  { name: "Orange Juice", slug: "orange-juice", sku: "JUC-ORANGE", category: "fruit-juices", image: "orange", sellingPrice: 99, featured: true, best: true, short: "Sweet, a little sharp, with some pulp left in.", description: "Pressed oranges with a bit of the pulp. Serve it cold, with breakfast or on its own.", ingredients: "Orange juice." },
+  { name: "Mango Juice", slug: "mango-juice", sku: "JUC-MANGO", category: "fruit-juices", image: "mango", sellingPrice: 109, featured: true, best: true, short: "Thick and sweet, like ripe mango.", description: "Ripe mango pulp thinned just enough to pour. Shake the bottle well before you open it.", ingredients: "Mango pulp, water, sugar, lemon juice." },
+  { name: "Pineapple Juice", slug: "pineapple-juice", sku: "JUC-PINEAPPLE", category: "fruit-juices", image: "pineapple", sellingPrice: 99, featured: true, short: "Bright and tangy.", description: "Pineapple pressed and strained. Good over ice with a pinch of salt.", ingredients: "Pineapple juice, lemon juice." },
+  { name: "Watermelon Juice", slug: "watermelon-juice", sku: "JUC-WATERMELON", category: "fruit-juices", image: "watermelon", sellingPrice: 89, featured: true, short: "Light and cooling, for hot afternoons.", description: "Watermelon with a squeeze of lime. It settles in the bottle, so give it a shake.", ingredients: "Watermelon juice, lime juice." },
+  { name: "Pomegranate Juice", slug: "pomegranate-juice", sku: "JUC-POMEGRANATE", category: "fruit-juices", image: "pomegranate", sellingPrice: 149, featured: true, short: "Deep red, tart, and slightly dry.", description: "Pressed pomegranate with nothing to soften the tartness.", ingredients: "Pomegranate juice." },
+  { name: "Apple Juice", slug: "apple-juice", sku: "JUC-APPLE", category: "fruit-juices", image: "apple", sellingPrice: 119, short: "Mild, golden, and easy to like.", description: "Cloudy apple juice with a soft sweetness. The one to pick for a mixed crowd.", ingredients: "Apple juice." },
+  { name: "Grape Juice", slug: "grape-juice", sku: "JUC-GRAPE", category: "fruit-juices", image: "grape", sellingPrice: 109, short: "Dark grapes, full and sweet.", description: "Juice from dark grapes. Try it half and half with soda.", ingredients: "Grape juice, water, sugar." },
+  { name: "Lime Mint Juice", slug: "lime-mint-juice", sku: "JUC-LIME-MINT", category: "veggie-blends", image: "lime-mint", sellingPrice: 79, featured: true, short: "Sharp lime with fresh mint.", description: "Lime and mint with a little sugar and a pinch of salt. Serve it very cold.", ingredients: "Water, lime juice, sugar, mint, salt." },
+  { name: "Carrot Orange Juice", slug: "carrot-orange-juice", sku: "JUC-CARROT-ORANGE", category: "veggie-blends", image: "carrot-orange", sellingPrice: 109, featured: true, short: "Earthy carrot, lifted by orange.", description: "Half carrot, half orange, with a little ginger at the end.", ingredients: "Carrot juice, orange juice, ginger juice." },
+  { name: "Beetroot Apple Juice", slug: "beetroot-apple-juice", sku: "JUC-BEETROOT-APPLE", category: "veggie-blends", image: "beetroot-apple", sellingPrice: 119, short: "Earthy beetroot sweetened with apple.", description: "Beetroot with enough apple to round it off, and a squeeze of lemon.", ingredients: "Beetroot juice, apple juice, lemon juice." },
+  { name: "Green Apple Cucumber Juice", slug: "green-apple-cucumber-juice", sku: "JUC-GREEN", category: "veggie-blends", image: "green-apple-cucumber", sellingPrice: 109, short: "Crisp, green, and not too sweet.", description: "Green apple and cucumber with mint. The least sweet bottle here.", ingredients: "Green apple juice, cucumber juice, lemon juice, mint." },
+  { name: "Fruit Trio", slug: "fruit-trio", sku: "JUC-COMBO-FRUIT", category: "juice-combos", image: "combo-fruit", pack: "3 × 250 ml", sellingPrice: 259, originalPrice: 287, featured: true, short: "Watermelon, orange, and pineapple.", description: "One bottle each of watermelon, orange, and pineapple juice.", ingredients: "See the watermelon, orange, and pineapple juices for ingredients." },
+  { name: "Veggie Duo", slug: "veggie-duo", sku: "JUC-COMBO-VEGGIE", category: "juice-combos", image: "combo-veggie", pack: "2 × 250 ml", sellingPrice: 209, originalPrice: 228, short: "Carrot orange and beetroot apple.", description: "One bottle each of carrot orange and beetroot apple juice.", ingredients: "See the carrot orange and beetroot apple juices for ingredients." },
+  { name: "Party Pack", slug: "party-pack", sku: "JUC-COMBO-PARTY", category: "juice-combos", image: "combo-party", pack: "6 × 250 ml", sellingPrice: 549, originalPrice: 614, short: "Two each of mango, orange, and pineapple.", description: "Six bottles: two mango, two orange, and two pineapple.", ingredients: "See the mango, orange, and pineapple juices for ingredients." },
 ];
 
-const STORAGE = "Keep in a cool, dry place. Refrigerate after opening and always use a clean, dry spoon.";
+const STORAGE = "Keep cool and out of sunlight. Chill and shake well before serving. Once opened, refrigerate and finish within 2 days.";
 
 async function seedCatalogue() {
   const ids = new Map<string, string>();
@@ -68,7 +68,7 @@ async function seedCatalogue() {
   }
   // Listings show the newest first, so create the last product first.
   for (const product of [...products].reverse()) {
-    const size = product.pack ?? "400 g";
+    const size = product.pack ?? "250 ml";
     await prisma.product.create({
       data: {
         name: product.name,
@@ -76,7 +76,7 @@ async function seedCatalogue() {
         sku: product.sku,
         shortDescription: product.short,
         description: product.description,
-        details: `Net weight: ${size}\nIngredients: ${product.ingredients}\nStorage: ${STORAGE}`,
+        details: `Volume: ${size}\nIngredients: ${product.ingredients}\nStorage: ${STORAGE}`,
         shippingInfo: SHIPPING_COPY,
         categoryId: ids.get(product.category)!,
         sellingPrice: product.sellingPrice,
@@ -86,7 +86,7 @@ async function seedCatalogue() {
         isBestseller: Boolean(product.best),
         metaTitle: product.name,
         metaDescription: product.short,
-        images: { create: [{ url: art(product.image), alt: `${product.name} jar`, sortOrder: 0, isPrimary: true }] },
+        images: { create: [{ url: art(product.image), alt: `${product.name} bottle`, sortOrder: 0, isPrimary: true }] },
         variants: { create: [{ size, sku: variantSku(product.sku, size, ""), stockQuantity: 40 }] },
       },
     });
@@ -95,7 +95,7 @@ async function seedCatalogue() {
 
 async function main() {
   const seeded = await prisma.category.findFirst({ where: { slug: { in: categories.map((category) => category.slug) } } });
-  // Opt-in, runs once: hides the previous catalogue (nothing is deleted) and applies the pickle store settings.
+  // Opt-in, runs once: hides the previous catalogue (nothing is deleted) and applies the juice store settings.
   const replace = process.env.REPLACE_CATALOGUE === "1" && !seeded;
 
   if (replace) {

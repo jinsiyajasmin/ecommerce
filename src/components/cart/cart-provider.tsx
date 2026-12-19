@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { MAX_LINE_QUANTITY } from "@/lib/commerce";
 import type { CartItem } from "@/types/catalog";
 
-const KEY = "aurelle-pickles-cart-v1";
+const KEY = "aurelle-juices-cart-v1";
 const EVENT = "aurelle-cart";
 
 function subscribe(onStoreChange: () => void) {

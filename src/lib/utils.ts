@@ -19,7 +19,7 @@ export function safeHref(href: string, fallback: string) {
 
 export function isAllowedImageUrl(url: string) {
   if (!url || url.includes("..") || url.includes("\\") || url.includes("\0")) return false;
-  if (url.startsWith("/uploads/") || url.startsWith("/pickles/") || url.startsWith("/api/media/")) return true;
+  if (url.startsWith("/uploads/") || url.startsWith("/juices/") || url.startsWith("/pickles/") || url.startsWith("/api/media/")) return true;
   try {
     const parsed = new URL(url);
     return (

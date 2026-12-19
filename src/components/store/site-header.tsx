@@ -16,7 +16,7 @@ export function SiteHeader({ settings, categories }: { settings: SettingsModel; 
   const links: NavLink[] = [
     { href: "/", label: "Home" },
     ...categories.slice(0, 4),
-    { href: "/shop", label: "All pickles" },
+    { href: "/shop", label: "All juices" },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -80,10 +80,10 @@ export function SiteHeader({ settings, categories }: { settings: SettingsModel; 
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
           <Dialog.Content aria-describedby={undefined} className="fixed left-1/2 top-24 z-50 w-[min(100%-2rem,36rem)] -translate-x-1/2 rounded-xl bg-white p-6 focus:outline-none">
-            <Dialog.Title className="font-display text-2xl">Search pickles</Dialog.Title>
+            <Dialog.Title className="font-display text-2xl">Search juices</Dialog.Title>
             <form action="/shop" className="mt-4 flex gap-2">
-              <input name="q" autoFocus aria-label="Search pickles" placeholder="Mango, prawn, garlic" className="h-12 min-w-0 flex-1 rounded-lg border border-border px-3 outline-none focus:border-foreground" />
-              <button className="h-12 rounded-lg bg-primary px-5 font-semibold text-primary-foreground">Search</button>
+              <input name="q" autoFocus aria-label="Search juices" placeholder="Mango, orange, beetroot" className="h-12 min-w-0 flex-1 rounded-lg border border-border px-3 outline-none focus:border-foreground" />
+              <button type="submit" className="h-12 rounded-lg bg-primary px-5 font-semibold text-primary-foreground">Search</button>
             </form>
           </Dialog.Content>
         </Dialog.Portal>

@@ -16,9 +16,9 @@ const heading = Baloo_Chettan_2({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: "Aurelle Pickles", template: "%s · Aurelle Pickles" },
-  description: "Kerala-style pickles in 400 g jars, delivered across India.",
-  openGraph: { type: "website", siteName: "Aurelle Pickles", locale: "en_IN" },
+  title: { default: "Aurelle Juices", template: "%s · Aurelle Juices" },
+  description: "Fruit and vegetable juices in 250 ml bottles, delivered across India.",
+  openGraph: { type: "website", siteName: "Aurelle Juices", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${body.variable} ${heading.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
-        <Toaster position="top-center" toastOptions={{ style: { background: "#1d1512", color: "#ffffff", border: "none", borderRadius: 8 } }} />
+        <Toaster position="top-center" toastOptions={{ style: { background: "#16241b", color: "#ffffff", border: "none", borderRadius: 8 } }} />
       </body>
     </html>
   );
