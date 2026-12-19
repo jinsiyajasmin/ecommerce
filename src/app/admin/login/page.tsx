@@ -8,13 +8,13 @@ async function LoginScreen() {
   if (admin) redirect("/admin");
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="hidden bg-foreground text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
-        <p className="font-serif text-4xl">Aurelle</p>
-        <p className="max-w-sm font-serif text-5xl leading-tight">The studio, for the people who run the store.</p>
+      <div className="hidden bg-primary text-primary-foreground lg:flex lg:flex-col lg:justify-between lg:p-12">
+        <p className="font-display text-4xl">Aurelle Pickles</p>
+        <p className="max-w-sm font-display text-4xl leading-tight">The studio, for the people who run the store.</p>
       </div>
       <div className="flex items-center justify-center px-6 py-16">
         <div className="w-full max-w-sm">
-          <h1 className="font-serif text-5xl">Admin</h1>
+          <h1 className="font-display text-4xl">Admin</h1>
           <p className="mt-3 text-sm text-muted-foreground">Sign in to manage products, orders, and the storefront.</p>
           <div className="mt-8"><LoginForm /></div>
         </div>

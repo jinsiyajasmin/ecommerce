@@ -93,19 +93,18 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="font-serif text-4xl">Categories</h1>
+        <h1 className="font-display text-4xl">Categories</h1>
         <Button type="button" onClick={() => edit()}>New category</Button>
       </div>
       <div className="overflow-x-auto border border-border bg-white">
         <table className="w-full text-sm">
-          <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-            <tr><th className="p-3">Name</th><th className="p-3">Department</th><th className="p-3">Order</th><th className="p-3">Products</th><th className="p-3">Status</th><th className="p-3"></th></tr>
+          <thead className="text-left text-sm font-semibold text-muted-foreground">
+            <tr><th className="p-3">Name</th><th className="p-3">Order</th><th className="p-3">Products</th><th className="p-3">Status</th><th className="p-3"></th></tr>
           </thead>
           <tbody>
             {categories.map((category) => (
               <tr key={category.id} className="border-t border-border">
                 <td className="p-3">{category.name}</td>
-                <td className="p-3">{category.department}</td>
                 <td className="p-3">{category.displayOrder}</td>
                 <td className="p-3">{category.productCount}</td>
                 <td className="p-3">{category.isActive ? "Active" : "Hidden"}</td>
@@ -128,13 +127,6 @@ export function CategoryManager({ categories }: { categories: CategoryRow[] }) {
           <Field label="Name"><Input value={form.name} onChange={(event) => setForm((current) => ({ ...current, name: event.target.value, slug: id ? current.slug : slugify(event.target.value) }))} /></Field>
           <Field label="Slug"><Input value={form.slug} onChange={(event) => setForm((current) => ({ ...current, slug: slugify(event.target.value) }))} /></Field>
           <Field label="Description"><Textarea value={form.description} onChange={(event) => setForm((current) => ({ ...current, description: event.target.value }))} /></Field>
-          <Field label="Department">
-            <select className="h-11 w-full border border-border bg-white px-3" value={form.department} onChange={(event) => setForm((current) => ({ ...current, department: event.target.value as CategoryRow["department"] }))}>
-              <option value="MEN">Men</option>
-              <option value="WOMEN">Women</option>
-              <option value="UNISEX">Unisex</option>
-            </select>
-          </Field>
           <Field label="Display order"><Input type="number" value={form.displayOrder} onChange={(event) => setForm((current) => ({ ...current, displayOrder: Number(event.target.value) }))} /></Field>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.isActive} onChange={(event) => setForm((current) => ({ ...current, isActive: event.target.checked }))} /> Active</label>
           <ImageUploader

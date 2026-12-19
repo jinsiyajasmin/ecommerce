@@ -1,34 +1,33 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Baloo_Chettan_2, Figtree } from "next/font/google";
 import { Toaster } from "sonner";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const outfit = Outfit({
+const body = Figtree({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-body",
 });
 
-const cormorant = Cormorant_Garamond({
+const heading = Baloo_Chettan_2({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-cormorant",
+  variable: "--font-heading",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: "Aurelle", template: "%s · Aurelle" },
-  description: "Timeless everyday fashion. Discover shirts, dresses, and essentials for a quieter wardrobe.",
-  openGraph: { type: "website", siteName: "Aurelle", locale: "en_IN" },
+  title: { default: "Aurelle Pickles", template: "%s · Aurelle Pickles" },
+  description: "Kerala-style pickles in 400 g jars, delivered across India.",
+  openGraph: { type: "website", siteName: "Aurelle Pickles", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${cormorant.variable} h-full antialiased`}>
+    <html lang="en" className={`${body.variable} ${heading.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
-        <Toaster position="top-center" toastOptions={{ style: { background: "#1c1c1c", color: "#f7f6f4", border: "none", borderRadius: 2 } }} />
+        <Toaster position="top-center" toastOptions={{ style: { background: "#1d1512", color: "#ffffff", border: "none", borderRadius: 8 } }} />
       </body>
     </html>
   );

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f5f3;
-  --foreground: #1c1c1c;
+  --background: #ffffff;
+  --foreground: #1d1512;
   --card: #ffffff;
-  --muted: #efeee9;
-  --muted-foreground: #6d6862;
-  --border: #e3e0da;
-  --primary: #1c1c1c;
-  --primary-foreground: #f7f6f4;
-  --destructive: #8d2f2f;
-  --radius: 2px;
+  --muted: #f7f3ec;
+  --muted-foreground: #6b5d55;
+  --border: #e6ddd2;
+  --primary: #c8281e;
+  --primary-foreground: #ffffff;
+  --accent: #f4b728;
+  --destructive: #a3200f;
 }
 
 @theme inline {
@@ -22,26 +22,36 @@
   --color-border: var(--border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
   --color-destructive: var(--destructive);
-  --font-sans: var(--font-outfit), "Helvetica Neue", sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --radius-sm: var(--radius);
+  --font-sans: var(--font-body), "Helvetica Neue", sans-serif;
+  --font-display: var(--font-heading), "Arial Rounded MT Bold", sans-serif;
 }
 
-* { border-color: var(--border); }
+@layer base {
+  * { border-color: var(--border); }
 
-html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+
+  img { max-width: 100%; }
+
+  button { cursor: pointer; }
+
+  button, a { -webkit-tap-highlight-color: transparent; }
+
+  :focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
 }
 
-::selection { background: #1c1c1c; color: #f7f6f4; }
+::selection { background: var(--accent); color: var(--foreground); }
 
-img { max-width: 100%; }
-
-button, a { -webkit-tap-highlight-color: transparent; }
-
-.font-serif { font-family: var(--font-serif); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

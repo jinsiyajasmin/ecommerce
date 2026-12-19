@@ -14,9 +14,9 @@ async function Receipt({ params }: { params: Promise<{ orderNumber: string }> })
   if (!allowed) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">
-        <h1 className="font-serif text-5xl">Order placed</h1>
+        <h1 className="font-display text-4xl">Order placed</h1>
         <p className="mt-4 text-sm leading-6 text-muted-foreground">This receipt is available on the device that placed the order. You can look it up anytime with your order number and phone number.</p>
-        <Link href="/track-order" className="mt-8 inline-flex h-11 items-center bg-foreground px-6 text-[11px] uppercase tracking-[0.16em] text-primary-foreground">Track order</Link>
+        <Link href="/track-order" className="mt-8 inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-semibold text-primary-foreground">Track order</Link>
       </div>
     );
   }

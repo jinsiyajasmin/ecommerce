@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { hash } from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient, type Department } from "../src/generated/prisma/client";
+import { PrismaClient } from "../src/generated/prisma/client";
 import { variantSku } from "../src/lib/commerce";
 import { DEFAULT_SETTINGS, SHIPPING_COPY } from "../src/lib/defaults";
 
@@ -14,31 +14,12 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg({ connectionString }),
 });
 
-const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1400&q=80`;
+const art = (name: string) => `/pickles/${name}.webp`;
 
-const ivory = { name: "Ivory", hex: "#f3eee6" };
-const white = { name: "White", hex: "#f7f7f5" };
-const black = { name: "Black", hex: "#161616" };
-const charcoal = { name: "Charcoal", hex: "#3a3a3a" };
-const navy = { name: "Navy", hex: "#1c2938" };
-const sage = { name: "Sage", hex: "#8b927b" };
-const camel = { name: "Camel", hex: "#c4a574" };
-const burgundy = { name: "Burgundy", hex: "#6e2e38" };
-
-const categories: {
-  name: string;
-  slug: string;
-  department: Department;
-  displayOrder: number;
-  image: string;
-  description: string;
-}[] = [
-  { name: "Men's Shirts", slug: "mens-shirts", department: "MEN", displayOrder: 1, image: photo("photo-1596755094514-f87e34085b2c"), description: "Cotton and linen shirts with a quiet shoulder." },
-  { name: "Women's Dresses", slug: "womens-dresses", department: "WOMEN", displayOrder: 2, image: photo("photo-1515372039744-b8f02a3ae446"), description: "Dresses cut to be worn from day into evening." },
-  { name: "T-Shirts", slug: "t-shirts", department: "UNISEX", displayOrder: 3, image: photo("photo-1521572163474-6864f9cf17ab"), description: "Heavy and fine knits in colours that stay clean." },
-  { name: "Trousers", slug: "trousers", department: "UNISEX", displayOrder: 4, image: photo("photo-1473966968600-fa801b869a1a"), description: "Pleats, wide legs, and cloth with a dry hand." },
-  { name: "Casual Wear", slug: "casual-wear", department: "UNISEX", displayOrder: 5, image: photo("photo-1434389677669-e08b4cac3105"), description: "Overshirts and knits for unplanned days." },
-  { name: "New Arrivals", slug: "new-arrivals", department: "UNISEX", displayOrder: 6, image: photo("photo-1483985988355-763728e1935b"), description: "The latest pieces added to the studio." },
+const categories = [
+  { name: "Vegetable Pickles", slug: "vegetable-pickles", image: art("category-vegetable"), description: "Mango, lemon, garlic, and sweeter fruit pickles." },
+  { name: "Non-Veg Pickles", slug: "non-veg-pickles", image: art("category-non-vegetarian"), description: "Fish, prawn, mussels, chicken, and beef." },
+  { name: "Combos", slug: "pickle-combos", image: art("category-combos"), description: "Two or three jars together, for less than buying them one by one." },
 ];
 
 type SeedProduct = {
@@ -46,221 +27,48 @@ type SeedProduct = {
   slug: string;
   sku: string;
   category: string;
+  image: string;
+  pack?: string;
   sellingPrice: number;
   originalPrice?: number;
   short: string;
   description: string;
-  details: string;
+  ingredients: string;
   featured?: boolean;
-  newest?: boolean;
   best?: boolean;
-  sizes: string[];
-  colors: { name: string; hex: string }[];
-  images: string[];
-  stock: number;
 };
 
+// Sample catalogue. Prices, ingredients, and storage notes are placeholders to edit in the admin studio.
 const products: SeedProduct[] = [
-  {
-    name: "Oversized Cotton Shirt",
-    slug: "oversized-cotton-shirt",
-    sku: "AUR-OCS",
-    category: "mens-shirts",
-    sellingPrice: 2499,
-    originalPrice: 3299,
-    short: "A full cotton shirt with a lowered shoulder and a clean placket.",
-    description: "Cut from compact cotton with a soft wash, the oversized shirt sits away from the body without losing its line. Wear it open over a tee or buttoned on its own.",
-    details: "100% cotton.\nMother-of-pearl buttons.\nMachine wash cold and hang dry.",
-    featured: true,
-    best: true,
-    sizes: ["S", "M", "L", "XL"],
-    colors: [ivory, charcoal, sage],
-    images: [photo("photo-1596755094514-f87e34085b2c"), photo("photo-1602810318383-e386cc2a3ccf")],
-    stock: 8,
-  },
-  {
-    name: "Linen Relaxed Shirt",
-    slug: "linen-relaxed-shirt",
-    sku: "AUR-LRS",
-    category: "mens-shirts",
-    sellingPrice: 2899,
-    short: "Washed linen with a camp collar and a longer back hem.",
-    description: "The linen is garment-washed so it looks lived-in from the first wear. A camp collar and a single chest pocket keep it unfussy.",
-    details: "100% linen.\nDry clean or gentle cold wash.",
-    newest: true,
-    sizes: ["S", "M", "L", "XL"],
-    colors: [ivory, navy],
-    images: [photo("photo-1602810318383-e386cc2a3ccf"), photo("photo-1598033129183-c4f50c736f10")],
-    stock: 6,
-  },
-  {
-    name: "Silk Slip Dress",
-    slug: "silk-slip-dress",
-    sku: "AUR-SSD",
-    category: "womens-dresses",
-    sellingPrice: 4599,
-    originalPrice: 5999,
-    short: "A bias-cut slip with a narrow strap and a fluid hem.",
-    description: "Cut on the bias so it moves with you. The silk has a dry shine rather than a gloss, and the hem finishes just below the knee.",
-    details: "Silk satin.\nDry clean only.\nFully lined.",
-    featured: true,
-    sizes: ["XS", "S", "M", "L"],
-    colors: [ivory, black, burgundy],
-    images: [photo("photo-1515372039744-b8f02a3ae446"), photo("photo-1539008835657-9e8e9680c956")],
-    stock: 5,
-  },
-  {
-    name: "Column Evening Dress",
-    slug: "column-evening-dress",
-    sku: "AUR-CED",
-    category: "womens-dresses",
-    sellingPrice: 6299,
-    short: "A narrow column with a high neck and a covered back.",
-    description: "Designed for long dinners and quiet rooms. The column follows the body without clinging, and the neckline stays high.",
-    details: "Stretch crepe.\nConcealed zip.\nDry clean only.",
-    sizes: ["XS", "S", "M", "L"],
-    colors: [black, burgundy],
-    images: [photo("photo-1566174053879-31528523f8ae"), photo("photo-1496747611176-843222e1e57c")],
-    stock: 4,
-  },
-  {
-    name: "Essential Crew T-Shirt",
-    slug: "essential-crew-t-shirt",
-    sku: "AUR-ECT",
-    category: "t-shirts",
-    sellingPrice: 1299,
-    originalPrice: 1699,
-    short: "A fine jersey crew with a rib that keeps its shape.",
-    description: "The everyday tee, cut a little longer in the body and finished with a tidy neck rib. It layers under shirts or stands alone.",
-    details: "100% cotton jersey.\nMade to be washed often.",
-    best: true,
-    newest: true,
-    sizes: ["S", "M", "L", "XL"],
-    colors: [white, black, sage],
-    images: [photo("photo-1521572163474-6864f9cf17ab"), photo("photo-1583743814966-8936f5b7be1a")],
-    stock: 12,
-  },
-  {
-    name: "Heavyweight Studio Tee",
-    slug: "heavyweight-studio-tee",
-    sku: "AUR-HST",
-    category: "t-shirts",
-    sellingPrice: 1599,
-    short: "A dense cotton tee with a dropped shoulder.",
-    description: "Heavier cloth, a slightly dropped shoulder, and a neckline that does not gape. The colour stays even after repeated washes.",
-    details: "240 gsm cotton.\nPre-shrunk.",
-    sizes: ["S", "M", "L", "XL"],
-    colors: [charcoal, ivory],
-    images: [photo("photo-1576566588028-4147f3842f27"), photo("photo-1523381210434-271e8be1f52b")],
-    stock: 10,
-  },
-  {
-    name: "Tailored Pleat Trousers",
-    slug: "tailored-pleat-trousers",
-    sku: "AUR-TPT",
-    category: "trousers",
-    sellingPrice: 3999,
-    originalPrice: 4999,
-    short: "A single pleat, a straight leg, and a cloth with a dry hand.",
-    description: "Tailored without being stiff. The single pleat gives room through the hip, and the leg falls straight to the shoe.",
-    details: "Wool blend.\nDry clean.\nUnfinished hem can be taken up.",
-    featured: true,
-    sizes: ["28", "30", "32", "34"],
-    colors: [charcoal, camel],
-    images: [photo("photo-1594938298603-c8148c4dae35"), photo("photo-1473966968600-fa801b869a1a")],
-    stock: 6,
-  },
-  {
-    name: "Wide-Leg Trouser",
-    slug: "wide-leg-trouser",
-    sku: "AUR-WLT",
-    category: "trousers",
-    sellingPrice: 3499,
-    short: "A high rise and a full leg in washed cotton.",
-    description: "The wide leg is generous from the hip down and finishes at the ankle. Washed cotton means it creases in a way that looks considered.",
-    details: "Washed cotton twill.\nSide pockets.\nMachine wash cold.",
-    sizes: ["28", "30", "32", "34"],
-    colors: [ivory, black],
-    images: [photo("photo-1473966968600-fa801b869a1a"), photo("photo-1594938298603-c8148c4dae35")],
-    stock: 7,
-  },
-  {
-    name: "Cotton Overshirt",
-    slug: "cotton-overshirt",
-    sku: "AUR-COS",
-    category: "new-arrivals",
-    sellingPrice: 3199,
-    short: "A shirt-jacket in dense cotton with patch pockets.",
-    description: "Sits between a shirt and a light jacket. Two patch pockets, a firm collar, and enough weight to wear over a tee on cooler evenings.",
-    details: "Dense cotton twill.\nHorn buttons.\nMachine wash cold.",
-    newest: true,
-    featured: true,
-    sizes: ["S", "M", "L", "XL"],
-    colors: [camel, navy],
-    images: [photo("photo-1617137968427-85924c800a22"), photo("photo-1552374196-1ab2a1c593e8")],
-    stock: 6,
-  },
-  {
-    name: "Knit Polo",
-    slug: "knit-polo",
-    sku: "AUR-KPO",
-    category: "casual-wear",
-    sellingPrice: 2799,
-    short: "A fine-gauge polo with a soft collar and a clean placket.",
-    description: "Knitted rather than cut from jersey, so the collar sits without flopping. The gauge is fine enough for warmer rooms.",
-    details: "Cotton knit.\nMother-of-pearl buttons.\nLay flat to dry.",
-    newest: true,
-    sizes: ["S", "M", "L", "XL"],
-    colors: [ivory, navy, sage],
-    images: [photo("photo-1552374196-1ab2a1c593e8"), photo("photo-1487222477894-8943e31ef7b2")],
-    stock: 8,
-  },
+  { name: "Cut Mango Pickle", slug: "cut-mango-pickle", sku: "AUR-MANGO", category: "vegetable-pickles", image: "cut-mango", sellingPrice: 189, featured: true, best: true, short: "Raw mango in chilli and mustard. Sour, hot, and good with everything.", description: "Firm pieces of raw mango in a red chilli masala with mustard, fenugreek, and curry leaves. Eat it with rice and curd, or alongside a biryani.", ingredients: "Raw mango, sesame oil, chilli powder, salt, garlic, mustard, fenugreek, vinegar, curry leaves." },
+  { name: "Lemon Pickle", slug: "lemon-pickle", sku: "AUR-LEMON", category: "vegetable-pickles", image: "lemon", sellingPrice: 189, featured: true, short: "Soft lemon pieces with a sharp, salty finish.", description: "Lemons left to soften in salt, then mixed with chilli, garlic, and asafoetida. A small spoon is enough for a plate of rice.", ingredients: "Lemon, sesame oil, chilli powder, salt, garlic, green chilli, vinegar, asafoetida, curry leaves." },
+  { name: "Garlic Pickle", slug: "garlic-pickle", sku: "AUR-GARLIC", category: "vegetable-pickles", image: "garlic", sellingPrice: 219, short: "Whole garlic cloves, cooked until mellow.", description: "Whole cloves cooked slowly in sesame oil so they turn soft and slightly sweet, then finished with chilli and a little vinegar.", ingredients: "Garlic, sesame oil, chilli powder, salt, vinegar, jaggery, mustard, fenugreek, curry leaves." },
+  { name: "Tamarind Ginger Pickle", slug: "tamarind-ginger-pickle", sku: "AUR-GINGER", category: "vegetable-pickles", image: "tamarind-ginger", sellingPrice: 219, short: "Puli inji: sweet, sour, and warm with ginger.", description: "The dark ginger and tamarind relish served at a Kerala sadya. Jaggery rounds off the heat.", ingredients: "Ginger, tamarind, jaggery, green chilli, sesame oil, salt, mustard, curry leaves." },
+  { name: "Pineapple Pickle", slug: "pineapple-pickle", sku: "AUR-PINE", category: "vegetable-pickles", image: "pineapple", sellingPrice: 219, short: "Sweet pineapple with a slow chilli heat.", description: "Pineapple pieces cooked down with chilli and mustard. The mildest jar here, and an easy one to start with.", ingredients: "Pineapple, sesame oil, sugar, chilli powder, salt, vinegar, mustard, curry leaves." },
+  { name: "Dates Pickle", slug: "dates-pickle", sku: "AUR-DATES", category: "vegetable-pickles", image: "dates", sellingPrice: 229, short: "Sticky, sweet, and sour. Made for biryani.", description: "Chopped dates in a tamarind and vinegar masala. It is the sweet one on the plate next to a Malabar biryani.", ingredients: "Dates, vinegar, tamarind, garlic, ginger, chilli powder, sesame oil, salt, curry leaves." },
+  { name: "Fish Pickle", slug: "fish-pickle", sku: "AUR-FISH", category: "non-veg-pickles", image: "fish", sellingPrice: 399, featured: true, short: "Fried fish pieces in a vinegar and chilli masala.", description: "Pieces of fish fried firm, then rested in a masala of chilli, garlic, ginger, and vinegar.", ingredients: "Fish, sesame oil, chilli powder, garlic, ginger, vinegar, salt, mustard, fenugreek, curry leaves. Contains fish." },
+  { name: "Prawn Pickle", slug: "prawn-pickle", sku: "AUR-PRAWN", category: "non-veg-pickles", image: "prawn", sellingPrice: 449, featured: true, best: true, short: "Fried prawns with garlic, ginger, and chilli.", description: "Cleaned prawns fried until they have some bite, then mixed into a garlic-heavy masala. Good with plain rice and moru.", ingredients: "Prawns, sesame oil, garlic, ginger, chilli powder, vinegar, salt, mustard, curry leaves. Contains crustaceans." },
+  { name: "Mussels Pickle", slug: "mussels-pickle", sku: "AUR-MUSSEL", category: "non-veg-pickles", image: "mussels", sellingPrice: 549, featured: true, short: "Kallummakkaya, the Malabar coast favourite.", description: "Mussels fried with spices and packed in masala. Chewy, peppery, and hard to find outside north Kerala.", ingredients: "Mussels, sesame oil, chilli powder, pepper, garlic, ginger, vinegar, salt, curry leaves. Contains molluscs." },
+  { name: "Chicken Pickle", slug: "chicken-pickle", sku: "AUR-CHICKEN", category: "non-veg-pickles", image: "chicken", sellingPrice: 479, featured: true, short: "Small boneless pieces, well fried and well spiced.", description: "Boneless chicken cut small and fried, then mixed with a thick masala. Works as a side or straight into a chapati roll.", ingredients: "Chicken, sesame oil, chilli powder, garlic, ginger, garam masala, vinegar, salt, curry leaves." },
+  { name: "Beef Pickle", slug: "beef-pickle", sku: "AUR-BEEF", category: "non-veg-pickles", image: "beef", sellingPrice: 499, featured: true, short: "Dark, peppery beef in a thick masala.", description: "Beef cooked, shredded into small pieces, and fried dark with pepper and garlic before it goes into the jar.", ingredients: "Beef, sesame oil, pepper, chilli powder, garlic, ginger, garam masala, vinegar, salt, curry leaves." },
+  { name: "Everyday Veg Combo", slug: "everyday-veg-combo", sku: "AUR-COMBO-VEG", category: "pickle-combos", image: "combo-veg", pack: "3 × 400 g", sellingPrice: 539, originalPrice: 597, featured: true, short: "Cut mango, lemon, and garlic.", description: "One jar each of cut mango, lemon, and garlic pickle.", ingredients: "See the cut mango, lemon, and garlic pickles for ingredients." },
+  { name: "Seafood Combo", slug: "seafood-combo", sku: "AUR-COMBO-SEA", category: "pickle-combos", image: "combo-seafood", pack: "2 × 400 g", sellingPrice: 769, originalPrice: 848, short: "Fish and prawn.", description: "One jar each of fish and prawn pickle.", ingredients: "See the fish and prawn pickles for ingredients. Contains fish and crustaceans." },
+  { name: "Mixed Combo", slug: "mixed-combo", sku: "AUR-COMBO-MIX", category: "pickle-combos", image: "combo-mixed", pack: "3 × 400 g", sellingPrice: 999, originalPrice: 1117, short: "Chicken, prawn, and cut mango.", description: "One jar each of chicken, prawn, and cut mango pickle.", ingredients: "See the chicken, prawn, and cut mango pickles for ingredients. Contains crustaceans." },
 ];
 
-async function main() {
-  const existingSettings = await prisma.storeSettings.findUnique({ where: { id: "default" } });
-  if (!existingSettings) {
-    await prisma.storeSettings.create({
-      data: {
-        id: "default",
-        ...DEFAULT_SETTINGS,
-        shippingFee: DEFAULT_SETTINGS.shippingFee,
-        freeShippingThreshold: DEFAULT_SETTINGS.freeShippingThreshold,
-      },
+const STORAGE = "Keep in a cool, dry place. Refrigerate after opening and always use a clean, dry spoon.";
+
+async function seedCatalogue() {
+  const ids = new Map<string, string>();
+  for (const [index, category] of categories.entries()) {
+    const row = await prisma.category.create({
+      data: { name: category.name, slug: category.slug, description: category.description, imageUrl: category.image, displayOrder: index + 1 },
     });
+    ids.set(category.slug, row.id);
   }
-
-  if ((await prisma.category.count()) === 0) {
-    for (const category of categories) {
-      await prisma.category.create({
-      data: {
-        name: category.name,
-        slug: category.slug,
-        description: category.description,
-        imageUrl: category.image,
-        department: category.department,
-        displayOrder: category.displayOrder,
-        isActive: true,
-      },
-      });
-    }
-
-    const categoryRows = await prisma.category.findMany();
-    const categoryId = new Map(categoryRows.map((category) => [category.slug, category.id]));
-
-    for (const product of products) {
-    const category = categoryId.get(product.category);
-    if (!category) throw new Error(`Missing category ${product.category}`);
-    const variants = product.sizes.flatMap((size) =>
-      product.colors.map((color) => ({
-        size,
-        color: color.name,
-        colorHex: color.hex,
-        sku: variantSku(product.sku, size, color.name),
-        stockQuantity: product.stock,
-        isActive: true,
-      })),
-    );
+  // Listings show the newest first, so create the last product first.
+  for (const product of [...products].reverse()) {
+    const size = product.pack ?? "400 g";
     await prisma.product.create({
       data: {
         name: product.name,
@@ -268,31 +76,36 @@ async function main() {
         sku: product.sku,
         shortDescription: product.short,
         description: product.description,
-        details: product.details,
+        details: `Net weight: ${size}\nIngredients: ${product.ingredients}\nStorage: ${STORAGE}`,
         shippingInfo: SHIPPING_COPY,
-        categoryId: category,
+        categoryId: ids.get(product.category)!,
         sellingPrice: product.sellingPrice,
         originalPrice: product.originalPrice ?? null,
-        stockQuantity: variants.reduce((sum, variant) => sum + variant.stockQuantity, 0),
+        stockQuantity: 40,
         isFeatured: Boolean(product.featured),
-        isNewArrival: Boolean(product.newest),
         isBestseller: Boolean(product.best),
-        isActive: true,
         metaTitle: product.name,
         metaDescription: product.short,
-        images: {
-          create: product.images.map((url, index) => ({
-            url,
-            alt: product.name,
-            sortOrder: index,
-            isPrimary: index === 0,
-          })),
-        },
-        variants: { create: variants },
+        images: { create: [{ url: art(product.image), alt: `${product.name} jar`, sortOrder: 0, isPrimary: true }] },
+        variants: { create: [{ size, sku: variantSku(product.sku, size, ""), stockQuantity: 40 }] },
       },
     });
   }
+}
+
+async function main() {
+  const seeded = await prisma.category.findFirst({ where: { slug: { in: categories.map((category) => category.slug) } } });
+  // Opt-in, runs once: hides the previous catalogue (nothing is deleted) and applies the pickle store settings.
+  const replace = process.env.REPLACE_CATALOGUE === "1" && !seeded;
+
+  if (replace) {
+    await prisma.category.updateMany({ data: { isActive: false } });
+    await prisma.storeSettings.upsert({ where: { id: "default" }, create: { id: "default", ...DEFAULT_SETTINGS }, update: DEFAULT_SETTINGS });
+  } else if (!(await prisma.storeSettings.findUnique({ where: { id: "default" } }))) {
+    await prisma.storeSettings.create({ data: { id: "default", ...DEFAULT_SETTINGS } });
   }
+
+  if (replace || (await prisma.category.count()) === 0) await seedCatalogue();
 
   const adminCount = await prisma.admin.count();
   if (adminCount === 0) {

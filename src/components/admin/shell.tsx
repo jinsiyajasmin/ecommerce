@@ -23,7 +23,7 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
       {links.map(([href, label]) => {
         const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
         return (
-          <Link key={href} href={href} onClick={() => setOpen(false)} className={`px-3 py-2 ${active ? "bg-foreground text-primary-foreground" : "hover:bg-muted"}`}>
+          <Link key={href} href={href} onClick={() => setOpen(false)} className={`px-3 py-2 ${active ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>
             {label}
           </Link>
         );
@@ -38,7 +38,7 @@ export function AdminShell({ admin, children }: { admin: { name: string; email: 
   return (
     <div className="min-h-screen bg-[#f3f2ef] lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="hidden border-r border-border bg-white p-6 lg:block">
-        <Link href="/admin" className="font-serif text-3xl">Aurelle</Link>
+        <Link href="/admin" className="font-display text-3xl">Aurelle</Link>
         <p className="mt-1 text-xs text-muted-foreground">{admin.name}</p>
         <div className="mt-8">{nav}</div>
       </aside>

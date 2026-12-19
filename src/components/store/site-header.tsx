@@ -1,79 +1,76 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Menu, Search, ShoppingCart, User, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
 import type { SettingsModel } from "@/types/catalog";
 
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
-  { href: "/shop?department=men", label: "Men" },
-  { href: "/shop?department=women", label: "Women" },
-  { href: "/collections", label: "Collections" },
-];
+export type NavLink = { href: string; label: string };
 
-export function SiteHeader({ settings }: { settings: SettingsModel }) {
+export function SiteHeader({ settings, categories }: { settings: SettingsModel; categories: NavLink[] }) {
   const { count } = useCart();
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
+  const links: NavLink[] = [
+    { href: "/", label: "Home" },
+    ...categories.slice(0, 4),
+    { href: "/shop", label: "All pickles" },
+    { href: "/contact", label: "Contact" },
+  ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
+    <>
       {settings.announcementEnabled ? (
-        <div className="bg-foreground px-4 py-2 text-center text-[11px] uppercase tracking-[0.18em] text-primary-foreground">
-          {settings.announcement}
-        </div>
+        <p className="bg-foreground px-4 py-2 text-center text-sm text-white">{settings.announcement}</p>
       ) : null}
-      <div className="mx-auto grid h-16 max-w-[1520px] grid-cols-[auto_1fr_auto] items-center gap-4 px-4 md:px-8">
-        <button className="lg:hidden" aria-label="Open menu" onClick={() => setMenu(true)}>
-          <Menu className="h-5 w-5" />
-        </button>
-        <Link href="/" className="font-serif text-[2rem] leading-none tracking-wide lg:col-start-1">
-          {settings.storeName}
-        </Link>
-        <nav className="hidden items-center justify-center gap-7 text-[11px] uppercase tracking-[0.18em] lg:flex">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:opacity-60">
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="flex items-center justify-end gap-1">
-          <button className="p-2" aria-label="Search" onClick={() => setSearch(true)}>
-            <Search className="h-5 w-5" />
+      <header className="sticky top-0 z-40 bg-primary text-primary-foreground">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 md:px-8">
+          <button type="button" className="-ml-2 p-2 focus-visible:outline-white lg:hidden" aria-label="Open menu" onClick={() => setMenu(true)}>
+            <Menu className="h-6 w-6" />
           </button>
-          <Link href="/account" className="p-2" aria-label="Account">
-            <User className="h-5 w-5" />
+          <Link href="/" className="whitespace-nowrap font-display text-2xl font-bold leading-none focus-visible:outline-white">
+            {settings.storeName}
           </Link>
-          <Link href="/cart" className="relative p-2" aria-label={`Shopping bag, ${count} items`}>
-            <ShoppingBag className="h-5 w-5" />
-            {count > 0 ? (
-              <span className="absolute right-0 top-0 grid h-4 min-w-4 place-items-center bg-foreground px-1 text-[10px] text-primary-foreground">
-                {count}
-              </span>
-            ) : null}
-          </Link>
+          <nav className="ml-8 hidden items-center gap-6 text-[15px] lg:flex" aria-label="Main">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} className="whitespace-nowrap underline-offset-4 hover:underline focus-visible:outline-white">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <div className="ml-auto flex items-center">
+            <button type="button" className="p-2 focus-visible:outline-white" aria-label="Search" onClick={() => setSearch(true)}>
+              <Search className="h-5 w-5" />
+            </button>
+            <Link href="/account" className="hidden p-2 focus-visible:outline-white sm:block" aria-label="Account">
+              <User className="h-5 w-5" />
+            </Link>
+            <Link href="/cart" className="relative -mr-2 p-2 focus-visible:outline-white" aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
+              <ShoppingCart className="h-5 w-5" />
+              {count > 0 ? (
+                <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-xs font-bold text-foreground">
+                  {count}
+                </span>
+              ) : null}
+            </Link>
+          </div>
         </div>
-      </div>
+      </header>
 
       <Dialog.Root open={menu} onOpenChange={setMenu}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
-          <Dialog.Content className="fixed inset-y-0 left-0 z-50 w-[min(100%,22rem)] bg-background p-6 focus:outline-none">
+          <Dialog.Content aria-describedby={undefined} className="fixed inset-y-0 left-0 z-50 w-[min(85%,20rem)] overflow-y-auto bg-white p-6 focus:outline-none">
             <div className="flex items-center justify-between">
-              <Dialog.Title className="font-serif text-3xl">{settings.storeName}</Dialog.Title>
-              <Dialog.Close aria-label="Close menu"><X className="h-5 w-5" /></Dialog.Close>
+              <Dialog.Title className="font-display text-2xl">Menu</Dialog.Title>
+              <Dialog.Close className="p-2" aria-label="Close menu"><X className="h-5 w-5" /></Dialog.Close>
             </div>
-            <nav className="mt-10 flex flex-col gap-5 text-sm uppercase tracking-[0.18em]">
-              {links.map((link) => (
-                <Link key={link.href} href={link.href} onClick={() => setMenu(false)}>
-                  {link.label}
-                </Link>
+            <nav className="mt-4 flex flex-col divide-y divide-border text-lg" aria-label="Mobile">
+              {[...links, { href: "/track-order", label: "Track order" }, { href: "/account", label: "Account" }].map((link) => (
+                <Link key={link.href} href={link.href} className="py-3" onClick={() => setMenu(false)}>{link.label}</Link>
               ))}
-              <Link href="/track-order" onClick={() => setMenu(false)}>Track order</Link>
             </nav>
           </Dialog.Content>
         </Dialog.Portal>
@@ -82,15 +79,15 @@ export function SiteHeader({ settings }: { settings: SettingsModel }) {
       <Dialog.Root open={search} onOpenChange={setSearch}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40" />
-          <Dialog.Content className="fixed left-1/2 top-24 z-50 w-[min(100%-2rem,40rem)] -translate-x-1/2 border border-border bg-white p-6 focus:outline-none">
-            <Dialog.Title className="font-serif text-3xl">Search</Dialog.Title>
-            <form action="/shop" className="mt-6 flex gap-2">
-              <input name="q" autoFocus placeholder="Shirts, dresses, linen" className="h-12 flex-1 border border-border px-3 outline-none focus:border-foreground" />
-              <button className="h-12 bg-foreground px-5 text-[11px] uppercase tracking-[0.16em] text-primary-foreground">Search</button>
+          <Dialog.Content aria-describedby={undefined} className="fixed left-1/2 top-24 z-50 w-[min(100%-2rem,36rem)] -translate-x-1/2 rounded-xl bg-white p-6 focus:outline-none">
+            <Dialog.Title className="font-display text-2xl">Search pickles</Dialog.Title>
+            <form action="/shop" className="mt-4 flex gap-2">
+              <input name="q" autoFocus aria-label="Search pickles" placeholder="Mango, prawn, garlic" className="h-12 min-w-0 flex-1 rounded-lg border border-border px-3 outline-none focus:border-foreground" />
+              <button className="h-12 rounded-lg bg-primary px-5 font-semibold text-primary-foreground">Search</button>
             </form>
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-    </header>
+    </>
   );
 }

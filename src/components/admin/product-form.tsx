@@ -10,17 +10,7 @@ import { Field, Input, Textarea } from "@/components/ui/field";
 import { slugify } from "@/lib/commerce";
 import { productSchema, type ProductInput } from "@/lib/validators";
 
-const SIZE_PRESETS = ["XS", "S", "M", "L", "XL", "XXL", "28", "30", "32", "34", "36"];
-const COLOR_PRESETS = [
-  ["Ivory", "#f3eee6"],
-  ["White", "#f7f7f5"],
-  ["Black", "#161616"],
-  ["Charcoal", "#3a3a3a"],
-  ["Navy", "#1c2938"],
-  ["Sage", "#8b927b"],
-  ["Camel", "#c4a574"],
-  ["Burgundy", "#6e2e38"],
-];
+const SIZE_PRESETS = ["200 g", "400 g", "1 kg", "2 × 400 g", "3 × 400 g"];
 
 type ImageValue = { url: string; publicId: string | null; alt: string };
 type ColorValue = { name: string; hex: string };
@@ -139,38 +129,31 @@ export function ProductForm({
           </select>
         </Field>
         <Field label="Selling price"><Input value={sellingPrice} onChange={(event) => setSellingPrice(event.target.value)} inputMode="decimal" /></Field>
-        <Field label="Original price" hint="Leave blank if the piece is not discounted"><Input value={originalPrice} onChange={(event) => setOriginalPrice(event.target.value)} inputMode="decimal" /></Field>
+        <Field label="Original price" hint="Leave blank if the product is not discounted"><Input value={originalPrice} onChange={(event) => setOriginalPrice(event.target.value)} inputMode="decimal" /></Field>
       </div>
       <Field label="Short description"><Textarea value={shortDescription} onChange={(event) => setShortDescription(event.target.value)} /></Field>
       <Field label="Full description"><Textarea className="min-h-40" value={description} onChange={(event) => setDescription(event.target.value)} /></Field>
       <Field label="Product details"><Textarea value={details} onChange={(event) => setDetails(event.target.value)} /></Field>
       <Field label="Shipping information"><Textarea value={shippingInfo} onChange={(event) => setShippingInfo(event.target.value)} /></Field>
       <div>
-        <p className="mb-3 text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Images</p>
+        <p className="mb-3 text-sm font-semibold text-muted-foreground">Images</p>
         <p className="mb-3 text-xs text-muted-foreground">The first image is the primary image. Upload, reorder, or remove before saving.</p>
         <ImageUploader images={images} folder="products" onChange={(next) => setImages(next.map((image) => ({ ...image, alt: name })))} />
       </div>
       <div>
-        <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Sizes</p>
+        <p className="text-sm font-semibold text-muted-foreground">Pack sizes</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {SIZE_PRESETS.map((size) => (
             <button type="button" key={size} onClick={() => setSizes((current) => current.includes(size) ? current.filter((item) => item !== size) : [...current, size])} className={`h-9 border px-3 text-sm ${sizes.includes(size) ? "border-foreground bg-foreground text-white" : "border-border bg-white"}`}>{size}</button>
           ))}
         </div>
         <div className="mt-3 flex gap-2">
-          <Input value={customSize} onChange={(event) => setCustomSize(event.target.value)} placeholder="Custom size" />
+          <Input value={customSize} onChange={(event) => setCustomSize(event.target.value)} placeholder="Other pack size" />
           <Button type="button" variant="outline" onClick={() => { if (customSize.trim()) { setSizes((current) => [...new Set([...current, customSize.trim()])]); setCustomSize(""); } }}>Add</Button>
         </div>
       </div>
-      <div>
-        <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Colours</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {COLOR_PRESETS.map(([colorName, hex]) => (
-            <button type="button" key={colorName} onClick={() => setColors((current) => current.some((color) => color.name === colorName) ? current.filter((color) => color.name !== colorName) : [...current, { name: colorName, hex }])} className={`flex items-center gap-2 border px-3 py-2 text-sm ${colors.some((color) => color.name === colorName) ? "border-foreground" : "border-border bg-white"}`}>
-              <span className="h-3 w-3 rounded-full border" style={{ background: hex }} /> {colorName}
-            </button>
-          ))}
-        </div>
+      {colors.length ? <div>
+        <p className="text-sm font-semibold text-muted-foreground">Colours</p>
         <div className="mt-4 space-y-2">
           {colors.map((color, index) => (
             <div key={`${color.name}-${index}`} className="flex gap-2">
@@ -181,19 +164,19 @@ export function ProductForm({
           ))}
           <Button type="button" variant="outline" onClick={() => setColors((current) => [...current, { name: "", hex: "#cccccc" }])}>Add colour</Button>
         </div>
-      </div>
+      </div> : null}
       <div>
-        <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Variant stock</p>
+        <p className="text-sm font-semibold text-muted-foreground">Variant stock</p>
         <div className="mt-3 overflow-x-auto border border-border bg-white">
           <table className="w-full text-sm">
-            <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-              <tr><th className="p-3">Size</th><th className="p-3">Colour</th><th className="p-3">Stock</th></tr>
+            <thead className="text-left text-sm font-semibold text-muted-foreground">
+              <tr><th className="p-3">Size</th>{colors.length ? <th className="p-3">Colour</th> : null}<th className="p-3">Stock</th></tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={`${row.size}||${row.color}`} className="border-t border-border">
-                  <td className="p-3">{row.size || "One size"}</td>
-                  <td className="p-3">{row.color || "—"}</td>
+                  <td className="p-3">{row.size || "Standard pack"}</td>
+                  {colors.length ? <td className="p-3">{row.color || "—"}</td> : null}
                   <td className="p-3">
                     <input type="number" min={0} value={row.stockQuantity} onChange={(event) => setStocks((current) => ({ ...current, [`${row.size}||${row.color}`]: Number(event.target.value) }))} className="h-10 w-24 border border-border px-2" />
                   </td>

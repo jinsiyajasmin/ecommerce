@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { MAX_LINE_QUANTITY } from "@/lib/commerce";
 import type { CartItem } from "@/types/catalog";
 
-const KEY = "aurelle-cart-v1";
+const KEY = "aurelle-pickles-cart-v1";
 const EVENT = "aurelle-cart";
 
 function subscribe(onStoreChange: () => void) {
@@ -66,7 +66,7 @@ export function useCart() {
   function updateQuantity(variantId: string, quantity: number): CartNotice {
     const current = parseCart(getSnapshot());
     const line = current.find((item) => item.variantId === variantId);
-    if (!line) return { ok: false, error: "That item is no longer in your bag." };
+    if (!line) return { ok: false, error: "That item is no longer in your cart." };
     const stock = line.options.find((option) => option.id === variantId)?.stock ?? line.quantity;
     if (quantity < 1) {
       commit(current.filter((item) => item.variantId !== variantId));

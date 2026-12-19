@@ -38,7 +38,7 @@ export default async function SettingsPage() {
   } : { ...DEFAULT_SETTINGS, logoUrl: "", logoPublicId: null, heroImagePublicId: null, promoImagePublicId: null };
   return (
     <div>
-      <h1 className="mb-8 font-serif text-4xl">Store settings</h1>
+      <h1 className="mb-8 font-display text-4xl">Store settings</h1>
       <SettingsForm initial={initial} />
     </div>
   );

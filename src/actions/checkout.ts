@@ -24,7 +24,7 @@ async function loadLines(items: { productId: string; variantId: string; quantity
       },
     });
     if (!variant || !variant.isActive || variant.productId !== item.productId || !variant.product.isActive || !variant.product.category.isActive) {
-      return { ok: false as const, error: "A product in your bag is no longer available." };
+      return { ok: false as const, error: "A product in your cart is no longer available." };
     }
     if (variant.stockQuantity < item.quantity) {
       return { ok: false as const, error: `${variant.product.name} does not have enough stock for that quantity.` };
@@ -59,7 +59,7 @@ async function shippingRules() {
 
 export async function quoteCart(items: unknown) {
   const parsed = cartLineSchema.array().min(1).max(30).safeParse(items);
-  if (!parsed.success) return { ok: false as const, error: "Your bag needs at least one available product." };
+  if (!parsed.success) return { ok: false as const, error: "Your cart needs at least one available product." };
   const loaded = await loadLines(parsed.data);
   if (!loaded.ok) return loaded;
   const rules = await shippingRules();
@@ -113,7 +113,7 @@ export async function placeOrder(input: unknown) {
           },
         });
         if (!variant || !variant.isActive || variant.productId !== item.productId || !variant.product.isActive || !variant.product.category.isActive) {
-          throw new Error("A product in your bag is no longer available.");
+          throw new Error("A product in your cart is no longer available.");
         }
         const reserved = await tx.productVariant.updateMany({
           where: { id: variant.id, isActive: true, stockQuantity: { gte: item.quantity } },
@@ -211,7 +211,7 @@ export async function placeOrder(input: unknown) {
     return { ok: true as const, orderNumber: orderNumber.orderNumber };
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
-    if (message.includes("stock") || message.includes("available") || message.includes("bag")) {
+    if (message.includes("stock") || message.includes("available") || message.includes("cart")) {
       return { ok: false as const, error: message };
     }
     console.error(error);

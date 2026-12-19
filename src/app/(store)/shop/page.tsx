@@ -7,8 +7,8 @@ import { getShopFacets, queryProducts } from "@/lib/catalog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Shop",
-  description: "Shop shirts, dresses, trousers, and everyday essentials from Aurelle.",
+  title: "All pickles",
+  description: "Vegetable, fish, prawn, and meat pickles, plus combo packs.",
   alternates: { canonical: "/shop" },
 };
 
@@ -31,11 +31,11 @@ async function ShopScreen({ searchParams }: { searchParams: Promise<Record<strin
   const query = parseShopQuery(await searchParams);
   const [facets, result] = await Promise.all([getShopFacets(), queryProducts(query)]);
   return (
-    <div className="mx-auto max-w-[1520px] px-4 py-10 md:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-10 md:px-8">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <h1 className="font-serif text-5xl">Shop</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{result.total} pieces</p>
+          <h1 className="font-display text-4xl">All pickles</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{result.total} {result.total === 1 ? "product" : "products"}</p>
         </div>
         <form action="/shop" className="flex gap-2">
           <input type="hidden" name="q" value={query.q} />
@@ -53,17 +53,17 @@ async function ShopScreen({ searchParams }: { searchParams: Promise<Record<strin
               <option value="price-desc">Price: high to low</option>
             </select>
           </label>
-          <button className="self-end h-10 border border-foreground px-4 text-[11px] uppercase tracking-[0.16em]">Apply</button>
+          <button className="self-end h-10 rounded-lg border border-foreground px-4 text-sm font-semibold">Apply</button>
         </form>
       </div>
-      <div className="lg:grid lg:grid-cols-[240px_1fr] lg:gap-10">
+      <div className="lg:grid lg:grid-cols-[200px_1fr] lg:gap-10">
         <ShopFilters query={query} facets={facets} />
         <div>
-          <ProductGrid products={result.products} />
+          <ProductGrid products={result.products} columns={3} />
           {result.pages > 1 ? (
             <nav className="mt-10 flex justify-center gap-3 text-sm" aria-label="Pagination">
               {Array.from({ length: result.pages }, (_, index) => index + 1).map((page) => (
-                <Link key={page} href={hrefFor(query, page)} className={`h-10 w-10 grid place-items-center border ${page === result.page ? "border-foreground bg-foreground text-primary-foreground" : "border-border"}`} aria-current={page === result.page ? "page" : undefined}>{page}</Link>
+                <Link key={page} href={hrefFor(query, page)} className={`h-10 w-10 grid place-items-center border ${page === result.page ? "border-foreground bg-primary text-primary-foreground" : "border-border"}`} aria-current={page === result.page ? "page" : undefined}>{page}</Link>
               ))}
             </nav>
           ) : null}
@@ -75,7 +75,7 @@ async function ShopScreen({ searchParams }: { searchParams: Promise<Record<strin
 
 export default function ShopPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   return (
-    <Suspense fallback={<div className="px-8 py-20 text-sm text-muted-foreground">Loading the edit…</div>}>
+    <Suspense fallback={<div className="px-8 py-20 text-sm text-muted-foreground">Loading pickles…</div>}>
       <ShopScreen searchParams={searchParams} />
     </Suspense>
   );

@@ -3,7 +3,7 @@ import { TrackForm } from "@/components/store/track-form";
 
 export const metadata: Metadata = {
   title: "Track order",
-  description: "Track an Aurelle cash-on-delivery order with your order number and phone number.",
+  description: "Track a cash-on-delivery order with your order number and phone number.",
   alternates: { canonical: "/track-order" },
 };
 

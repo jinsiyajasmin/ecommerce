@@ -41,7 +41,7 @@ export function ShopFilters({ query, facets }: { query: ShopQuery; facets: Facet
   const panel = (
     <div className="space-y-8 text-sm">
       <div>
-        <p className="text-[11px] uppercase tracking-[0.16em]">Category</p>
+        <p className="text-sm font-semibold">Category</p>
         <ul className="mt-3 space-y-2">
           <li><button type="button" className={!query.category ? "underline" : ""} onClick={() => push({ category: "" })}>All</button></li>
           {facets.categories.map((category) => (
@@ -60,19 +60,19 @@ export function ShopFilters({ query, facets }: { query: ShopQuery; facets: Facet
           push({ min: min ? Number(min) : undefined, max: max ? Number(max) : undefined });
         }}
       >
-        <p className="text-[11px] uppercase tracking-[0.16em]">Price</p>
+        <p className="text-sm font-semibold">Price</p>
         <div className="flex gap-2">
-          <input value={min} onChange={(event) => setMin(event.target.value)} inputMode="numeric" placeholder={String(facets.minPrice)} className="h-10 w-full border border-border px-2" aria-label="Minimum price" />
-          <input value={max} onChange={(event) => setMax(event.target.value)} inputMode="numeric" placeholder={String(facets.maxPrice)} className="h-10 w-full border border-border px-2" aria-label="Maximum price" />
+          <input value={min} onChange={(event) => setMin(event.target.value)} inputMode="numeric" placeholder={String(facets.minPrice)} className="h-10 w-full rounded-lg border border-border px-2" aria-label="Minimum price" />
+          <input value={max} onChange={(event) => setMax(event.target.value)} inputMode="numeric" placeholder={String(facets.maxPrice)} className="h-10 w-full rounded-lg border border-border px-2" aria-label="Maximum price" />
         </div>
-        <button className="text-[11px] uppercase tracking-[0.16em] underline">Apply</button>
+        <button className="text-sm font-semibold underline">Apply</button>
       </form>
-      {facets.sizes.length ? (
+      {facets.sizes.length > 1 ? (
         <div>
-          <p className="text-[11px] uppercase tracking-[0.16em]">Size</p>
+          <p className="text-sm font-semibold">Pack</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {facets.sizes.map((size) => (
-              <button key={size} type="button" onClick={() => push({ sizes: toggle(query.sizes, size) })} className={`h-9 min-w-9 border px-2 ${query.sizes.includes(size) ? "border-foreground bg-foreground text-primary-foreground" : "border-border"}`}>
+              <button key={size} type="button" onClick={() => push({ sizes: toggle(query.sizes, size) })} className={`h-9 min-w-9 border px-2 ${query.sizes.includes(size) ? "border-foreground bg-primary text-primary-foreground" : "border-border"}`}>
                 {size}
               </button>
             ))}
@@ -81,7 +81,7 @@ export function ShopFilters({ query, facets }: { query: ShopQuery; facets: Facet
       ) : null}
       {facets.colors.length ? (
         <div>
-          <p className="text-[11px] uppercase tracking-[0.16em]">Colour</p>
+          <p className="text-sm font-semibold">Colour</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {facets.colors.map((color) => (
               <button key={color.name} type="button" title={color.name} onClick={() => push({ colors: toggle(query.colors, color.name) })} className={`h-7 w-7 rounded-full border ${query.colors.includes(color.name) ? "ring-1 ring-foreground ring-offset-2" : "border-border"}`} style={{ background: color.hex || "#ccc" }} />
@@ -89,21 +89,21 @@ export function ShopFilters({ query, facets }: { query: ShopQuery; facets: Facet
           </div>
         </div>
       ) : null}
-      <button type="button" className="text-[11px] uppercase tracking-[0.16em] underline" onClick={() => router.push("/shop")}>Clear</button>
+      <button type="button" className="text-sm font-semibold underline" onClick={() => router.push("/shop")}>Clear</button>
     </div>
   );
 
   return (
     <>
       <div className="mb-6 flex items-center justify-between gap-4 lg:hidden">
-        <button type="button" className="h-10 border border-foreground px-4 text-[11px] uppercase tracking-[0.16em]" onClick={() => setOpen(true)}>Filters</button>
+        <button type="button" className="h-10 rounded-lg border border-foreground px-4 text-sm font-semibold" onClick={() => setOpen(true)}>Filters</button>
       </div>
       <aside className="hidden lg:block">{panel}</aside>
       {open ? (
         <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setOpen(false)}>
           <div className="h-full w-[min(100%,22rem)] overflow-auto bg-white p-6" onClick={(event) => event.stopPropagation()}>
             <div className="mb-6 flex items-center justify-between">
-              <p className="font-serif text-3xl">Filters</p>
+              <p className="font-display text-3xl">Filters</p>
               <button type="button" onClick={() => setOpen(false)}>Close</button>
             </div>
             {panel}

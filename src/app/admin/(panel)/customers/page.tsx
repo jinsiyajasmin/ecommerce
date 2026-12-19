@@ -9,15 +9,15 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const data = await listCustomers(q, page);
   return (
     <div>
-      <h1 className="font-serif text-4xl">Customers</h1>
+      <h1 className="font-display text-4xl">Customers</h1>
       <p className="mt-2 text-sm text-muted-foreground">Built from checkout details. Guests are not asked to register.</p>
       <form className="mt-6 flex gap-2">
         <input name="q" defaultValue={q} placeholder="Name, phone, or email" className="h-11 w-full max-w-sm border border-border bg-white px-3" />
-        <button className="h-11 border border-foreground px-4 text-[11px] uppercase tracking-[0.16em]">Search</button>
+        <button className="h-11 rounded-lg border border-foreground px-4 text-sm font-semibold">Search</button>
       </form>
       <div className="mt-4 overflow-x-auto border border-border bg-white">
         <table className="w-full min-w-[760px] text-sm">
-          <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <thead className="text-left text-sm font-semibold text-muted-foreground">
             <tr><th className="p-3">Name</th><th className="p-3">Phone</th><th className="p-3">Email</th><th className="p-3">Orders</th><th className="p-3">Spent</th><th className="p-3">Latest</th></tr>
           </thead>
           <tbody>

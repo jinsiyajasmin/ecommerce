@@ -13,7 +13,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   const data = await listOrders({ q, status, payment, page });
   return (
     <div>
-      <h1 className="font-serif text-4xl">Orders</h1>
+      <h1 className="font-display text-4xl">Orders</h1>
       <form className="mt-6 flex flex-wrap gap-2">
         <input name="q" defaultValue={q} placeholder="Order, name, or phone" className="h-11 min-w-56 border border-border bg-white px-3" />
         <select name="status" defaultValue={status} className="h-11 border border-border bg-white px-3">
@@ -24,11 +24,11 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           <option value="PENDING">COD pending</option>
           <option value="COLLECTED">COD collected</option>
         </select>
-        <button className="h-11 border border-foreground px-4 text-[11px] uppercase tracking-[0.16em]">Filter</button>
+        <button className="h-11 rounded-lg border border-foreground px-4 text-sm font-semibold">Filter</button>
       </form>
       <div className="mt-4 overflow-x-auto border border-border bg-white">
         <table className="w-full min-w-[860px] text-sm">
-          <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <thead className="text-left text-sm font-semibold text-muted-foreground">
             <tr>
               <th className="p-3">Order</th><th className="p-3">Customer</th><th className="p-3">Phone</th><th className="p-3">Date</th><th className="p-3">Items</th><th className="p-3">Total</th><th className="p-3">Payment</th><th className="p-3">Status</th>
             </tr>

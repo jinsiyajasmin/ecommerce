@@ -18,23 +18,23 @@ export default async function DashboardPage() {
   ];
   return (
     <div>
-      <h1 className="font-serif text-4xl">Overview</h1>
+      <h1 className="font-display text-4xl">Overview</h1>
       <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {cards.map(([label, value]) => (
           <div key={label} className="border border-border bg-white p-4">
-            <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
-            <p className="mt-2 font-serif text-3xl">{value}</p>
+            <p className="text-sm font-semibold text-muted-foreground">{label}</p>
+            <p className="mt-2 font-display text-3xl">{value}</p>
           </div>
         ))}
       </div>
       <div className="mt-4 border border-border bg-white p-5">
-        <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Revenue</p>
-        <p className="mt-2 font-serif text-4xl">{formatInr(data.collected + data.pendingCash)}</p>
+        <p className="text-sm font-semibold text-muted-foreground">Revenue</p>
+        <p className="mt-2 font-display text-4xl">{formatInr(data.collected + data.pendingCash)}</p>
         <p className="mt-2 text-sm text-muted-foreground">{formatInr(data.collected)} collected · {formatInr(data.pendingCash)} pending COD. Cancelled orders are excluded.</p>
       </div>
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
         <section>
-          <h2 className="font-serif text-3xl">Recent orders</h2>
+          <h2 className="font-display text-3xl">Recent orders</h2>
           <div className="mt-4 overflow-x-auto border border-border bg-white">
             <table className="w-full text-sm">
               <tbody>
@@ -50,7 +50,7 @@ export default async function DashboardPage() {
           </div>
         </section>
         <section>
-          <h2 className="font-serif text-3xl">Best sellers</h2>
+          <h2 className="font-display text-3xl">Best sellers</h2>
           <div className="mt-4 border border-border bg-white">
             {data.best.length ? data.best.map((item) => (
               <div key={item.name} className="flex justify-between border-t border-border p-3 text-sm first:border-t-0">

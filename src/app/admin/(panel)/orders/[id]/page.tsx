@@ -11,18 +11,18 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
       <div>
-        <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(order.createdAt))}</p>
-        <h1 className="mt-2 font-serif text-4xl">{order.orderNumber}</h1>
+        <p className="text-sm font-semibold text-muted-foreground">{new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(order.createdAt))}</p>
+        <h1 className="mt-2 font-display text-4xl">{order.orderNumber}</h1>
         <p className="mt-2 text-sm">{order.customer.name} · {order.customer.phone}{order.customer.email ? ` · ${order.customer.email}` : ""}</p>
         <p className="mt-2 text-sm text-muted-foreground">{order.address.house}, {order.address.street}, {order.address.city}, {order.address.state} {order.address.pinCode}</p>
         {order.notes ? <p className="mt-2 text-sm">Note: {order.notes}</p> : null}
         <ul className="mt-8 space-y-4">
           {order.items.map((item) => (
             <li key={item.id} className="flex gap-4 border-b border-border pb-4">
-              <div className="relative h-20 w-16 bg-[#ebe8e2]"><MediaImage src={item.imageUrl} alt="" sizes="64px" /></div>
+              <div className="relative h-20 w-20 bg-muted"><MediaImage src={item.imageUrl} alt="" sizes="64px" /></div>
               <div className="flex-1 text-sm">
                 <p>{item.productName}</p>
-                <p className="text-muted-foreground">{[item.size, item.color].filter(Boolean).join(" / ") || "One size"} · {item.sku} · Qty {item.quantity}</p>
+                <p className="text-muted-foreground">{[item.size, item.color].filter(Boolean).join(" / ") || "Standard pack"} · {item.sku} · Qty {item.quantity}</p>
               </div>
               <p className="text-sm">{formatInr(item.lineTotal)}</p>
             </li>

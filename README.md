@@ -1,6 +1,6 @@
-# Aurelle
+# Aurelle Pickles
 
-Aurelle is a fashion storefront with a separate admin studio. Customers browse products, keep a cart, and place cash-on-delivery orders. Admins manage the catalogue, images, orders, and storefront copy.
+A simple storefront for jarred pickles with a separate admin studio. Customers browse products, keep a cart, and place cash-on-delivery orders. Admins manage the catalogue, images, orders, and storefront copy.
 
 ## Stack
 
@@ -50,7 +50,7 @@ From the studio you can:
 
 - Create and edit categories, including images and display order
 - Upload product images, set the primary image, reorder, and remove them
-- Create products with sizes, colours, stock, prices, and storefront flags
+- Create products with pack sizes, stock, prices, and storefront flags
 - Review orders, change fulfilment status, and mark cash as collected
 - Update the announcement, hero, shipping fee, footer, and contact details
 
@@ -68,7 +68,7 @@ Upload stores files in this order:
 2. Netlify Blobs (store `aurelle-images`) when the app is running on Netlify
 3. `public/uploads` during local development
 
-The database stores the image URL and a storage id, not the file bytes. Uploaded images are the ones shown on the storefront. Sample Unsplash URLs are only for the initial seed.
+The database stores the image URL and a storage id, not the file bytes. Uploaded images are the ones shown on the storefront. The sample jar artwork in `public/pickles` is drawn by `node scripts/generate-pickle-art.mjs` and is only for the initial seed.
 
 ## Deploying on Netlify
 
@@ -87,6 +87,8 @@ The seed runs on every deploy. It fills the catalogue only when the database has
 ```bash
 DATABASE_URL="your-netlify-database-url" npm run db:seed
 ```
+
+If the database already holds an older catalogue, the seed leaves it alone. To switch it to the sample pickles, set `REPLACE_CATALOGUE=1` for one seed run. It hides the old categories without deleting anything and overwrites the store settings.
 
 Use the connection string from the Netlify database dashboard. Do not commit it. Later catalogue edits from the admin studio refresh the cached pages immediately.
 

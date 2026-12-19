@@ -46,7 +46,7 @@ export function ImageUploader({
 
   return (
     <div>
-      <label className="inline-flex h-10 cursor-pointer items-center border border-foreground px-4 text-[11px] uppercase tracking-[0.16em]">
+      <label className="inline-flex h-10 cursor-pointer items-center rounded-lg border border-foreground px-4 text-sm font-semibold">
         {busy ? "Uploading…" : "Upload images"}
         <input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple={multiple} onChange={(event) => upload(event.target.files)} />
       </label>

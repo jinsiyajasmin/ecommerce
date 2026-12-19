@@ -1,7 +1,7 @@
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
 import { CartProvider } from "@/components/cart/cart-provider";
-import { getSettings } from "@/lib/catalog";
+import { getActiveCategories, getSettings } from "@/lib/catalog";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -14,12 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+  const [settings, categories] = await Promise.all([getSettings(), getActiveCategories()]);
+  const links = categories.map(({ name, slug }) => ({ href: `/categories/${slug}`, label: name }));
   return (
     <CartProvider>
-      <SiteHeader settings={settings} />
+      <SiteHeader settings={settings} categories={links} />
       <main className="flex-1">{children}</main>
-      <SiteFooter settings={settings} />
+      <SiteFooter settings={settings} categories={links} />
     </CartProvider>
   );
 }

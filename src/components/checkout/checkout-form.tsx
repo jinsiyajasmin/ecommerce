@@ -54,7 +54,7 @@ export function CheckoutForm({ threshold }: { threshold: number }) {
   if (!items.length) {
     return (
       <div className="py-20 text-center">
-        <h1 className="font-serif text-5xl">Nothing to checkout</h1>
+        <h1 className="font-display text-4xl">Nothing to checkout</h1>
         <Button asChild className="mt-8"><a href="/shop">Continue shopping</a></Button>
       </div>
     );
@@ -98,7 +98,7 @@ export function CheckoutForm({ threshold }: { threshold: number }) {
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-12 lg:grid-cols-[1fr_360px]">
       <div className="space-y-5">
-        <h1 className="font-serif text-5xl">Checkout</h1>
+        <h1 className="font-display text-4xl">Checkout</h1>
         <p className="text-sm text-muted-foreground">Cash on delivery only. Pay when the order arrives.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Full name" error={form.formState.errors.fullName?.message}><Input {...form.register("fullName")} /></Field>
@@ -113,7 +113,7 @@ export function CheckoutForm({ threshold }: { threshold: number }) {
         <Field label="Delivery instructions" hint="Optional" error={form.formState.errors.instructions?.message}>
           <Textarea {...form.register("instructions")} />
         </Field>
-        <div className="border border-foreground p-4">
+        <div className="rounded-lg border border-foreground p-4">
           <label className="flex gap-3 text-sm">
             <input type="radio" checked readOnly name="payment" />
             <span>
@@ -126,17 +126,17 @@ export function CheckoutForm({ threshold }: { threshold: number }) {
         {quote && !quote.ok ? <p role="alert" className="text-sm text-destructive">{quote.error}</p> : null}
         <Button type="submit" disabled={pending || Boolean(quote && !quote.ok)}>{pending ? "Placing order…" : "Place order"}</Button>
       </div>
-      <aside className="h-fit border border-border bg-white p-6">
-        <h2 className="font-serif text-3xl">Order summary</h2>
+      <aside className="h-fit rounded-xl border border-border bg-white p-6">
+        <h2 className="font-display text-3xl">Order summary</h2>
         <ul className="mt-6 space-y-4">
           {displayLines.map((line) => (
             <li key={line.key} className="flex gap-3 text-sm">
-              <div className="relative h-20 w-16 bg-[#ebe8e2]">
+              <div className="relative h-20 w-20 bg-muted">
                 <MediaImage src={line.image} alt={line.name} sizes="64px" />
               </div>
               <div className="flex-1">
                 <p>{line.name}</p>
-                <p className="text-muted-foreground">{line.detail || "One size"} · {line.quantity}</p>
+                <p className="text-muted-foreground">{line.detail || "Standard pack"} · {line.quantity}</p>
               </div>
               <p>{formatInr(line.amount)}</p>
             </li>

@@ -17,7 +17,7 @@ export function MediaImage({
   fill?: boolean;
 }) {
   if (!src) {
-    return <div className={cn("bg-[#ebe8e2]", className)} aria-hidden />;
+    return <div className={cn("bg-muted", className)} aria-hidden />;
   }
   const imageProps = {
     src,

@@ -32,7 +32,7 @@ export function ProductTable({ products }: { products: Row[] }) {
   return (
     <div className="overflow-x-auto border border-border bg-white">
       <table className="w-full min-w-[760px] text-sm">
-        <thead className="text-left text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <thead className="text-left text-sm font-semibold text-muted-foreground">
           <tr>
             <th className="p-3">Product</th>
             <th className="p-3">SKU</th>
@@ -48,7 +48,7 @@ export function ProductTable({ products }: { products: Row[] }) {
             <tr key={product.id} className="border-t border-border">
               <td className="p-3">
                 <div className="flex items-center gap-3">
-                  <div className="relative h-14 w-10 bg-[#ebe8e2]"><MediaImage src={product.image} alt="" sizes="40px" /></div>
+                  <div className="relative h-14 w-14 bg-muted"><MediaImage src={product.image} alt="" sizes="40px" /></div>
                   <div>
                     <p>{product.name}</p>
                     {product.isFeatured ? <p className="text-xs text-muted-foreground">Featured</p> : null}

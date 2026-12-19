@@ -32,9 +32,9 @@ export function TrackForm() {
 
   return (
     <div className="mx-auto max-w-5xl">
-      <h1 className="font-serif text-5xl">Track your order</h1>
+      <h1 className="font-display text-4xl">Track your order</h1>
       <p className="mt-3 max-w-xl text-sm text-muted-foreground">Use the order number from your confirmation and the phone number you checked out with. No account needed.</p>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="mt-8 grid max-w-xl gap-4 sm:grid-cols-2">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="mt-8 grid max-w-xl items-end gap-4 sm:grid-cols-2">
         <Field label="Order number"><Input {...form.register("orderNumber")} placeholder="AUR-20261216-AB12CD" /></Field>
         <Field label="Phone number"><Input {...form.register("phone")} inputMode="tel" /></Field>
         <Button type="submit" disabled={pending}>{pending ? "Looking up…" : "Track order"}</Button>

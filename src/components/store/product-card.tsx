@@ -1,16 +1,42 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/components/cart/cart-provider";
 import { MediaImage } from "@/components/store/media-image";
 import { MAX_LINE_QUANTITY, discountPercent, formatInr } from "@/lib/commerce";
-import type { ProductCardModel } from "@/types/catalog";
+import type { CartItem, ProductCardModel, VariantModel } from "@/types/catalog";
 
-export function PurchaseControls({ product, compact = false }: { product: ProductCardModel; compact?: boolean }) {
+function cartLine(product: ProductCardModel, variant: VariantModel, quantity: number): CartItem {
+  return {
+    productId: product.id,
+    variantId: variant.id,
+    slug: product.slug,
+    name: product.name,
+    image: product.images[0]?.url ?? null,
+    size: variant.size,
+    color: variant.color,
+    colorHex: variant.colorHex,
+    unitPrice: variant.unitPrice,
+    originalPrice: product.originalPrice,
+    quantity,
+    options: product.variants.map((option) => ({
+      id: option.id,
+      size: option.size,
+      color: option.color,
+      colorHex: option.colorHex,
+      stock: option.stockQuantity,
+      unitPrice: option.unitPrice,
+    })),
+  };
+}
+
+export function PurchaseControls({ product }: { product: ProductCardModel }) {
   const { addItem } = useCart();
+  const router = useRouter();
   const sizes = useMemo(() => [...new Set(product.variants.map((variant) => variant.size).filter(Boolean))], [product.variants]);
   const colors = useMemo(() => {
     const map = new Map<string, string | null>();
@@ -39,9 +65,9 @@ export function PurchaseControls({ product, compact = false }: { product: Produc
     });
   }
 
-  function add() {
+  function add(checkout = false) {
     if (sizes.length && !size) {
-      setMessage({ type: "error", text: "Select a size." });
+      setMessage({ type: "error", text: "Select a pack size." });
       return;
     }
     if (colors.length && !color) {
@@ -52,48 +78,33 @@ export function PurchaseControls({ product, compact = false }: { product: Produc
       setMessage({ type: "error", text: "That option is out of stock." });
       return;
     }
-    const result = addItem({
-      productId: product.id,
-      variantId: selected.id,
-      slug: product.slug,
-      name: product.name,
-      image: product.images[0]?.url ?? null,
-      size: selected.size,
-      color: selected.color,
-      colorHex: selected.colorHex,
-      unitPrice: selected.unitPrice,
-      originalPrice: product.originalPrice,
-      quantity,
-      options: product.variants.map((variant) => ({
-        id: variant.id,
-        size: variant.size,
-        color: variant.color,
-        colorHex: variant.colorHex,
-        stock: variant.stockQuantity,
-        unitPrice: variant.unitPrice,
-      })),
-    });
+    const result = addItem(cartLine(product, selected, quantity));
     if (!result.ok) {
       setMessage({ type: "error", text: result.error });
       toast.error(result.error);
       return;
     }
-    setMessage({ type: "success", text: "Added to your bag." });
-    toast.success("Added to your bag");
+    if (checkout) {
+      router.push("/checkout");
+      return;
+    }
+    setMessage({ type: "success", text: "Added to your cart." });
+    toast.success("Added to your cart");
   }
 
   return (
     <div>
       <div className="flex items-baseline gap-3">
-        <p className="text-lg">{formatInr(selected?.unitPrice ?? product.sellingPrice)}</p>
+        <p className="text-2xl font-semibold">{formatInr(selected?.unitPrice ?? product.sellingPrice)}</p>
         {product.originalPrice && product.originalPrice > product.sellingPrice ? (
           <p className="text-sm text-muted-foreground line-through">{formatInr(product.originalPrice)}</p>
         ) : null}
-        {discount ? <p className="text-xs uppercase tracking-[0.14em]">{discount}% off</p> : null}
+        {sizes.length === 1 ? <p className="text-muted-foreground">{sizes[0]}</p> : null}
+        {discount ? <p className="text-sm">{discount}% off</p> : null}
       </div>
-      {sizes.length ? (
+      {sizes.length > 1 ? (
         <div className="mt-6">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Size</p>
+          <p className="text-sm font-semibold text-muted-foreground">Pack size</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {sizes.map((option) => (
               <button
@@ -101,7 +112,7 @@ export function PurchaseControls({ product, compact = false }: { product: Produc
                 type="button"
                 disabled={!available("size", option)}
                 onClick={() => { setSize(option); setMessage(null); }}
-                className={`h-10 min-w-10 border px-3 text-sm disabled:opacity-30 ${size === option ? "border-foreground bg-foreground text-primary-foreground" : "border-border"}`}
+                className={`h-10 min-w-10 rounded-lg border px-3 text-sm disabled:opacity-30 ${size === option ? "border-foreground bg-primary text-primary-foreground" : "border-border"}`}
               >
                 {option}
               </button>
@@ -111,7 +122,7 @@ export function PurchaseControls({ product, compact = false }: { product: Produc
       ) : null}
       {colors.length ? (
         <div className="mt-6">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Colour {color ? `· ${color}` : ""}</p>
+          <p className="text-sm font-semibold text-muted-foreground">Colour {color ? `· ${color}` : ""}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {colors.map((option) => (
               <button
@@ -128,7 +139,7 @@ export function PurchaseControls({ product, compact = false }: { product: Produc
         </div>
       ) : null}
       <div className="mt-6 flex items-center gap-4">
-        <div className="flex h-11 items-center border border-border">
+        <div className="flex h-11 items-center rounded-lg border border-border">
           <button type="button" className="h-11 w-11" onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label="Decrease quantity">–</button>
           <span className="w-8 text-center text-sm">{quantity}</span>
           <button type="button" className="h-11 w-11" onClick={() => setQuantity((value) => Math.min(Math.max(max, 1), value + 1))} aria-label="Increase quantity">+</button>
@@ -137,95 +148,63 @@ export function PurchaseControls({ product, compact = false }: { product: Produc
           {selected ? (selected.stockQuantity > 0 ? (selected.stockQuantity <= 5 ? `Only ${selected.stockQuantity} left` : "In stock") : "Out of stock") : "Select options to see stock"}
         </p>
       </div>
-      <Button type="button" className="mt-6 w-full" onClick={add} disabled={Boolean(selected && selected.stockQuantity < 1)}>
-        Add to bag
-      </Button>
+      <div className="mt-6 grid max-w-md gap-3">
+        <Button type="button" size="lg" variant="outline" onClick={() => add()} disabled={Boolean(selected && selected.stockQuantity < 1)}>Add to cart</Button>
+        <Button type="button" size="lg" onClick={() => add(true)} disabled={Boolean(selected && selected.stockQuantity < 1)}>Buy it now</Button>
+      </div>
       {message ? (
         <p role="status" className={`mt-3 text-sm ${message.type === "error" ? "text-destructive" : "text-foreground"}`}>{message.text}</p>
-      ) : null}
-      {compact ? (
-        <Link href={`/products/${product.slug}`} className="mt-4 inline-block text-[11px] uppercase tracking-[0.16em] underline">
-          View full details
-        </Link>
       ) : null}
     </div>
   );
 }
 
 export function ProductCard({ product }: { product: ProductCardModel }) {
-  const [hover, setHover] = useState(false);
-  const [open, setOpen] = useState(false);
-  const image = hover && product.images[1] ? product.images[1] : product.images[0];
-  const colors = [...new Set(product.variants.map((variant) => variant.color).filter(Boolean))];
-  const discount = discountPercent(product.sellingPrice, product.originalPrice);
+  const { addItem } = useCart();
+  const single = product.variants.length === 1 ? product.variants[0] : null;
+  const soldOut = product.variants.every((variant) => variant.stockQuantity < 1);
+
+  function add() {
+    if (!single) return;
+    const result = addItem(cartLine(product, single, 1));
+    if (result.ok) toast.success(`${product.name} added to your cart`);
+    else toast.error(result.error);
+  }
 
   return (
-    <article className="group" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
-      <div className="relative aspect-[3/4] overflow-hidden bg-[#ebe8e2]">
-        <Link href={`/products/${product.slug}`} className="absolute inset-0">
-          <MediaImage src={image?.url} alt={image?.alt || product.name} sizes="(min-width: 1024px) 25vw, 50vw" className="transition duration-700 group-hover:scale-[1.03]" />
-        </Link>
-        <div className="absolute left-3 top-3 flex flex-col gap-1 text-[10px] uppercase tracking-[0.16em]">
-          {product.isNewArrival ? <span className="bg-white px-2 py-1">New</span> : null}
-          {product.isBestseller ? <span className="bg-foreground px-2 py-1 text-primary-foreground">Bestseller</span> : null}
-          {discount ? <span className="bg-white px-2 py-1">{discount}% off</span> : null}
+    <article className="flex h-full flex-col">
+      <Link href={`/products/${product.slug}`} className="group block">
+        <div className="relative aspect-square overflow-hidden">
+          <MediaImage src={product.images[0]?.url} alt={product.images[0]?.alt || product.name} sizes="(min-width: 1024px) 25vw, 50vw" className="transition duration-500 group-hover:scale-[1.03]" />
         </div>
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="absolute bottom-3 left-3 right-3 hidden h-10 bg-white/95 text-[11px] uppercase tracking-[0.16em] lg:group-hover:block"
-        >
-          Quick view
-        </button>
-      </div>
-      <div className="mt-4">
-        <Link href={`/products/${product.slug}`} className="text-sm hover:opacity-60">{product.name}</Link>
-        <p className="mt-1 flex gap-2 text-sm">
-          <span>{formatInr(product.sellingPrice)}</span>
-          {product.originalPrice && product.originalPrice > product.sellingPrice ? (
-            <span className="text-muted-foreground line-through">{formatInr(product.originalPrice)}</span>
-          ) : null}
-        </p>
-        {colors.length ? (
-          <div className="mt-2 flex gap-1.5">
-            {colors.slice(0, 5).map((name) => {
-              const hex = product.variants.find((variant) => variant.color === name)?.colorHex;
-              return <span key={name} title={name} className="h-2.5 w-2.5 rounded-full border border-border" style={{ background: hex || "#ccc" }} />;
-            })}
-          </div>
+        <h3 className="mt-2 font-semibold leading-snug group-hover:underline">{product.name}</h3>
+        {single?.size ? <p className="mt-0.5 text-sm text-muted-foreground">{single.size}</p> : null}
+      </Link>
+      <p className="mb-3 mt-1 flex flex-wrap gap-x-2">
+        <span className="font-semibold">{formatInr(single?.unitPrice ?? product.sellingPrice)}</span>
+        {product.originalPrice && product.originalPrice > product.sellingPrice ? (
+          <span className="text-muted-foreground line-through">{formatInr(product.originalPrice)}</span>
         ) : null}
-        <button type="button" className="mt-3 text-[11px] uppercase tracking-[0.16em] underline lg:hidden" onClick={() => setOpen(true)}>
-          Add to bag
-        </button>
+      </p>
+      <div className="mt-auto">
+        {single || soldOut ? (
+          <Button type="button" variant="outline" className="w-full" onClick={add} disabled={soldOut} aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to cart`}>
+            {soldOut ? "Sold out" : "Add to cart"}
+          </Button>
+        ) : (
+          <Button asChild variant="outline" className="w-full"><Link href={`/products/${product.slug}`}>Choose options</Link></Button>
+        )}
       </div>
-      {open ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-label={product.name}>
-          <div className="grid max-h-[90vh] w-full max-w-3xl overflow-auto bg-white md:grid-cols-2">
-            <div className="relative min-h-80">
-              <MediaImage src={product.images[0]?.url} alt={product.name} sizes="400px" />
-            </div>
-            <div className="p-6">
-              <div className="flex items-start justify-between gap-4">
-                <h2 className="font-serif text-4xl">{product.name}</h2>
-                <button type="button" onClick={() => setOpen(false)} aria-label="Close">✕</button>
-              </div>
-              <div className="mt-6">
-                <PurchaseControls product={product} compact />
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
     </article>
   );
 }
 
-export function ProductGrid({ products }: { products: ProductCardModel[] }) {
+export function ProductGrid({ products, columns = 4 }: { products: ProductCardModel[]; columns?: 3 | 4 }) {
   if (!products.length) {
-    return <p className="py-16 text-center text-sm text-muted-foreground">No pieces match this edit yet.</p>;
+    return <p className="py-16 text-center text-muted-foreground">No pickles found. Try another search or clear the filters.</p>;
   }
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+    <div className={`grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 ${columns === 4 ? "lg:grid-cols-4" : ""}`}>
       {products.map((product) => <ProductCard key={product.id} product={product} />)}
     </div>
   );

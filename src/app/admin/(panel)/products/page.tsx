@@ -10,12 +10,12 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   return (
     <div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-serif text-4xl">Products</h1>
-        <Link href="/admin/products/new" className="inline-flex h-11 items-center bg-foreground px-5 text-[11px] uppercase tracking-[0.16em] text-primary-foreground">Add product</Link>
+        <h1 className="font-display text-4xl">Products</h1>
+        <Link href="/admin/products/new" className="inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground">Add product</Link>
       </div>
       <form className="mb-4 flex gap-2">
         <input name="q" defaultValue={q} placeholder="Search name or SKU" className="h-11 w-full max-w-sm border border-border bg-white px-3" />
-        <button className="h-11 border border-foreground px-4 text-[11px] uppercase tracking-[0.16em]">Search</button>
+        <button className="h-11 rounded-lg border border-foreground px-4 text-sm font-semibold">Search</button>
       </form>
       <ProductTable products={data.products} />
       {data.pages > 1 ? (
