@@ -16,9 +16,9 @@ const heading = Baloo_Chettan_2({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: "Aurelle Juices", template: "%s · Aurelle Juices" },
+  title: { default: "Just Juices", template: "%s · Just Juices" },
   description: "Fruit and vegetable juices in 250 ml bottles, delivered across India.",
-  openGraph: { type: "website", siteName: "Aurelle Juices", locale: "en_IN" },
+  openGraph: { type: "website", siteName: "Just Juices", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };
 

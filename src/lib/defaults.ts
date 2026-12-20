@@ -1,5 +1,5 @@
 export const DEFAULT_SETTINGS = {
-  storeName: "Aurelle Juices",
+  storeName: "Just Juices",
   storeDescription: "Fruit and vegetable juices in 250 ml bottles, delivered across India.",
   logoUrl: null as string | null,
   contactEmail: "hello@aurelle.store",

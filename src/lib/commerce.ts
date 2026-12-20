@@ -128,7 +128,7 @@ export function createOrderNumber(now = new Date(), randomHex = "") {
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
   const suffix = (randomHex || "000000").slice(0, 6).toUpperCase();
-  return `AUR-${year}${month}${day}-${suffix}`;
+  return `JJ-${year}${month}${day}-${suffix}`;
 }
 
 export function staticSlugParams(slugs: { slug: string }[]) {

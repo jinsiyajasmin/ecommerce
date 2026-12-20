@@ -1,4 +1,4 @@
-# Aurelle Juices
+# Just Juices
 
 A simple storefront for bottled juices with a separate admin studio. Customers browse products, keep a cart, and place cash-on-delivery orders. Admins manage the catalogue, images, orders, and storefront copy.
 

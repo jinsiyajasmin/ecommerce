@@ -105,6 +105,9 @@ async function main() {
     await prisma.storeSettings.create({ data: { id: "default", ...DEFAULT_SETTINGS } });
   }
 
+  // Carry the rename to databases still using the earlier sample name. A name set in the admin is left alone.
+  await prisma.storeSettings.updateMany({ where: { storeName: "Aurelle Juices" }, data: { storeName: DEFAULT_SETTINGS.storeName } });
+
   if (replace || (await prisma.category.count()) === 0) await seedCatalogue();
 
   const adminCount = await prisma.admin.count();

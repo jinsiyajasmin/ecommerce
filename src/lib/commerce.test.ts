@@ -65,7 +65,7 @@ describe("commerce", () => {
   });
 
   it("builds order numbers and variant skus", () => {
-    assert.equal(createOrderNumber(new Date("2026-12-16T00:00:00Z"), "ab12cd"), "AUR-20261216-AB12CD");
+    assert.equal(createOrderNumber(new Date("2026-12-16T00:00:00Z"), "ab12cd"), "JJ-20261216-AB12CD");
     assert.equal(variantSku("AUR-OCS", "M", "Ivory"), "AUR-OCS-M-IVORY");
   });
 });

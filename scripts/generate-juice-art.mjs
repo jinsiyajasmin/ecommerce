@@ -5,7 +5,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), "../public/juices");
-const BRAND = "Aurelle";
+const BRAND = "Just Juices";
 const ROUND = "'Arial Rounded MT Bold','Arial',sans-serif";
 
 const leaf = (x, y, r, s = 1, c = "#3f8f3a") => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C18-26 62-28 92 0C62 24 18 24 0 0Z" fill="${c}"/><path d="M4 0H84" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></g>`;
@@ -41,7 +41,7 @@ function bottle(p) {
     <rect x="340" y="440" width="320" height="350" fill="#fffdf6"/>
     <path d="M340 440H660V514Q500 552 340 514Z" fill="#17663a"/><path d="M340 518Q500 556 660 518" fill="none" stroke="#ffc02e" stroke-width="7"/>
     <rect x="340" y="774" width="320" height="16" fill="${p.juice}"/>
-    <text x="500" y="504" text-anchor="middle" font-family="${ROUND}" font-size="44" fill="#fff">${BRAND}</text>
+    <text x="500" y="504" text-anchor="middle" font-family="${ROUND}" font-size="42" fill="#fff">${BRAND}</text>
     <text x="500" y="594" text-anchor="middle" font-family="${ROUND}" font-size="${size}" fill="#16241b">${p.name}</text>
     <g transform="translate(500 676) scale(.8)">${icons[p.icon]}</g>
     <text x="636" y="764" text-anchor="end" font-family="${ROUND}" font-size="19" fill="#16241b">250 ml</text>
