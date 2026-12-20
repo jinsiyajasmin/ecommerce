@@ -3,6 +3,7 @@
 import { randomBytes } from "node:crypto";
 import { calculateShipping, createOrderNumber, isValidIndianMobile, lineTotal, normalizePhone, roundMoney, savingsAmount } from "@/lib/commerce";
 import { touchStore } from "@/lib/cache-tags";
+import { hasDatabase } from "@/lib/database-url";
 import { isUniqueConflict, prisma } from "@/lib/db";
 import { assertRateLimit, clientKey } from "@/lib/rate-limit";
 import { setReceiptCookie } from "@/lib/receipt";
@@ -58,6 +59,7 @@ async function shippingRules() {
 }
 
 export async function quoteCart(items: unknown) {
+  if (!hasDatabase()) return { ok: false as const, error: "Online ordering is not open yet." };
   const parsed = cartLineSchema.array().min(1).max(30).safeParse(items);
   if (!parsed.success) return { ok: false as const, error: "Your cart needs at least one available product." };
   const loaded = await loadLines(parsed.data);
@@ -83,6 +85,7 @@ export async function quoteCart(items: unknown) {
 }
 
 export async function placeOrder(input: unknown) {
+  if (!hasDatabase()) return { ok: false as const, error: "Online ordering is not open yet." };
   const parsed = checkoutSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false as const, error: parsed.error.issues[0]?.message ?? "Check the delivery details." };

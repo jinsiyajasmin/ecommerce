@@ -2,11 +2,13 @@
 
 import { redirect } from "next/navigation";
 import { assertStoreAccess, createSession, destroySession, requireAdmin, verifyPassword } from "@/lib/auth";
+import { hasDatabase } from "@/lib/database-url";
 import { prisma } from "@/lib/db";
 import { assertRateLimit, clientKey } from "@/lib/rate-limit";
 import { loginSchema } from "@/lib/validators";
 
 export async function login(input: { email: string; password: string }) {
+  if (!hasDatabase()) return { ok: false as const, error: "The admin needs a database. Connect one to this site, then redeploy." };
   const parsed = loginSchema.safeParse(input);
   const email = parsed.success ? parsed.data.email.toLowerCase() : String(input.email || "").toLowerCase().slice(0, 160);
   const ip = await clientKey();

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
-    "build:deploy": "prisma generate && prisma migrate deploy && prisma db seed && next build",
+    "build:deploy": "tsx scripts/build-deploy.ts",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

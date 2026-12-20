@@ -2,7 +2,9 @@ import { cacheLife, cacheTag } from "next/cache";
 import { Department, type Prisma } from "@/generated/prisma/client";
 import { PAGE_SIZE, type ShopQuery } from "@/lib/commerce";
 import { DEFAULT_SETTINGS } from "@/lib/defaults";
+import { hasDatabase } from "@/lib/database-url";
 import { prisma } from "@/lib/db";
+import { querySampleProducts, sampleCategoryModels, sampleFacets, sampleProductModels, sampleSettings } from "@/lib/sample-store";
 import { money, optionalMoney, safeHref } from "@/lib/utils";
 import type { CategoryModel, ProductCardModel, ProductDetailModel, SettingsModel } from "@/types/catalog";
 
@@ -54,6 +56,7 @@ export async function getSettings(): Promise<SettingsModel> {
   "use cache";
   cacheTag("settings");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleSettings;
   const row = await prisma.storeSettings.findUnique({ where: { id: "default" } });
   if (!row) return DEFAULT_SETTINGS;
   return {
@@ -90,6 +93,7 @@ export async function getActiveCategories(): Promise<CategoryModel[]> {
   "use cache";
   cacheTag("categories");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleCategoryModels;
   const rows = await prisma.category.findMany({
     where: { isActive: true },
     orderBy: [{ displayOrder: "asc" }, { name: "asc" }],
@@ -109,6 +113,7 @@ export async function getCategory(slug: string) {
   "use cache";
   cacheTag("categories");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleCategoryModels.find((category) => category.slug === slug) ?? null;
   const row = await prisma.category.findFirst({
     where: { slug, isActive: true },
   });
@@ -138,6 +143,7 @@ export async function getFeaturedProducts() {
   "use cache";
   cacheTag("products");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleProductModels.filter((product) => product.isFeatured).slice(0, 8);
   return products({ isFeatured: true }, 8);
 }
 
@@ -145,6 +151,7 @@ export async function getNewestProducts() {
   "use cache";
   cacheTag("products");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleProductModels.slice(0, 8);
   return products({}, 8);
 }
 
@@ -152,6 +159,7 @@ export async function getProduct(slug: string): Promise<ProductDetailModel | nul
   "use cache";
   cacheTag("products", `product:${slug}`);
   cacheLife("hours");
+  if (!hasDatabase()) return sampleProductModels.find((product) => product.slug === slug) ?? null;
   const row = await prisma.product.findFirst({
     where: { slug, ...activeWhere },
     include: cardInclude,
@@ -175,6 +183,7 @@ export async function getRelatedProducts(categorySlug: string, productId: string
   "use cache";
   cacheTag("products");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleProductModels.filter((product) => product.category.slug === categorySlug && product.id !== productId).slice(0, 4);
   const rows = await prisma.product.findMany({
     where: { ...activeWhere, id: { not: productId }, category: { slug: categorySlug, isActive: true } },
     include: cardInclude,
@@ -188,6 +197,7 @@ export async function listProductSlugs() {
   "use cache";
   cacheTag("products");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleProductModels.map(({ slug }) => ({ slug, updatedAt: undefined }));
   const rows = await prisma.product.findMany({
     where: activeWhere,
     select: { slug: true, updatedAt: true },
@@ -199,6 +209,7 @@ export async function listCategorySlugs() {
   "use cache";
   cacheTag("categories");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleCategoryModels.map(({ slug }) => ({ slug, updatedAt: undefined }));
   const rows = await prisma.category.findMany({
     where: { isActive: true },
     select: { slug: true, updatedAt: true },
@@ -210,6 +221,7 @@ export async function getShopFacets() {
   "use cache";
   cacheTag("products", "categories");
   cacheLife("hours");
+  if (!hasDatabase()) return sampleFacets();
   const [categories, variants, prices] = await Promise.all([
     prisma.category.findMany({
       where: { isActive: true },
@@ -244,6 +256,7 @@ export async function queryProducts(query: ShopQuery) {
   "use cache";
   cacheTag("products", "categories");
   cacheLife("hours");
+  if (!hasDatabase()) return querySampleProducts(query);
 
   const department =
     query.department === "men"

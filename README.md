@@ -98,7 +98,7 @@ Preview databases are branched by Netlify. A preview deploy can overwrite blob o
 
 ## Deploying on Vercel
 
-`vercel.json` sets the build command (`npm run build:deploy`, the same steps as Netlify) and the security headers.
+`vercel.json` sets the build command (`npm run build:deploy`: generate, migrate, seed, build) and the security headers.
 
 1. Create a Postgres database, for example Neon from the Vercel Marketplace. Choose a region close to your customers, and set the project's function region to match.
 2. Create a Cloudinary account for photo uploads.
@@ -113,6 +113,8 @@ Preview databases are branched by Netlify. A preview deploy can overwrite blob o
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Photo uploads |
 
 Every build applies migrations and runs the seed, preview builds included. Give previews their own database rather than the production one.
+
+Without a usable `DATABASE_URL` the Vercel build still succeeds, as a browse-only preview: the sample juices come from `src/lib/sample-catalogue.ts`, checkout is closed, and the admin cannot be used. A `localhost` address counts as not set on Vercel. Add a database and redeploy to open the store. Netlify builds still require a database.
 
 A new database starts with the sample juices. Orders, settings, and photos from another host are not copied. Photos stored in Netlify Blobs use `/api/media/` addresses that only work on Netlify, so upload them again after moving.
 

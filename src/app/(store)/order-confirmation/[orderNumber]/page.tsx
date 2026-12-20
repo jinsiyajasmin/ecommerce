@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { OrderDetails } from "@/components/store/order-details";
+import { hasDatabase } from "@/lib/database-url";
 import { prisma } from "@/lib/db";
 import { hasReceipt } from "@/lib/receipt";
 import { money } from "@/lib/utils";
@@ -10,7 +11,7 @@ export const metadata: Metadata = { title: "Order confirmation", robots: { index
 
 async function Receipt({ params }: { params: Promise<{ orderNumber: string }> }) {
   const { orderNumber } = await params;
-  const allowed = await hasReceipt(orderNumber);
+  const allowed = hasDatabase() && (await hasReceipt(orderNumber));
   if (!allowed) {
     return (
       <div className="mx-auto max-w-xl px-4 py-20 text-center">

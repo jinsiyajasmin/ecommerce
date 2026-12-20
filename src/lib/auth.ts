@@ -3,6 +3,7 @@ import { compare, hash } from "bcryptjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { AdminRole } from "@/generated/prisma/client";
+import { hasDatabase } from "@/lib/database-url";
 import { prisma } from "@/lib/db";
 import { ADMIN_COOKIE } from "@/lib/session";
 
@@ -49,6 +50,7 @@ export async function createSession(adminId: string) {
 
 export async function getCurrentAdmin() {
   const jar = await cookies();
+  if (!hasDatabase()) return null;
   const token = jar.get(ADMIN_COOKIE)?.value;
   if (!token) return null;
   const session = await prisma.adminSession.findUnique({
@@ -83,7 +85,7 @@ export function assertStoreAccess(role: AdminRole) {
 export async function destroySession() {
   const jar = await cookies();
   const token = jar.get(ADMIN_COOKIE)?.value;
-  if (token) {
+  if (token && hasDatabase()) {
     await prisma.adminSession.deleteMany({ where: { tokenHash: hashToken(token) } });
   }
   jar.delete(ADMIN_COOKIE);

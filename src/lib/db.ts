@@ -1,15 +1,8 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
+import { databaseUrl } from "@/lib/database-url";
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
-
-function connectionString() {
-  const url = process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
-  if (!url) {
-    throw new Error("DATABASE_URL is not set. Add it to .env or your hosting environment.");
-  }
-  return url;
-}
 
 // Serverless hosts run many copies of the app, so each one keeps few connections.
 function poolSize() {
@@ -20,7 +13,8 @@ function poolSize() {
 
 function createPrisma() {
   const adapter = new PrismaPg({
-    connectionString: connectionString(),
+    // Nothing connects until the first query, and callers check hasDatabase() before querying.
+    connectionString: databaseUrl() ?? "postgresql://database-url-is-not-set.invalid/none",
     max: poolSize(),
   });
   return new PrismaClient({ adapter });
