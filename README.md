@@ -58,7 +58,7 @@ Marking an order **Delivered** does not mark the cash as collected. Collection i
 
 ## Checkout
 
-Checkout accepts cash on delivery only. The server recalculates prices and refuses quantities above the stock on hand. A successful order stores a product snapshot, reduces stock in one transaction, and clears the browser cart. Customers can track an order with the order number and the phone number used at checkout. No customer account is required.
+Checkout accepts cash on delivery only. The server recalculates prices and refuses quantities above the stock on hand. A successful order stores a product snapshot, reduces stock in one transaction, and clears the browser cart. No customer account is required.
 
 ## Images
 
@@ -110,4 +110,4 @@ Preview databases are branched by Netlify. A preview deploy can overwrite blob o
 
 ## Security notes
 
-Admin routes check a database session. The edge proxy only checks that a session cookie exists. Rate limits apply to sign-in, checkout, order tracking, and uploads. Order confirmation pages accept a signed cookie or a later lookup by order number and phone.
+Admin routes check a database session. The edge proxy only checks that a session cookie exists. Rate limits apply to sign-in, checkout, and uploads. Order confirmation pages open only on the device that placed the order, using a signed cookie.

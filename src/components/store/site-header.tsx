@@ -68,7 +68,7 @@ export function SiteHeader({ settings, categories }: { settings: SettingsModel; 
               <Dialog.Close className="p-2" aria-label="Close menu"><X className="h-5 w-5" /></Dialog.Close>
             </div>
             <nav className="mt-4 flex flex-col divide-y divide-border text-lg" aria-label="Mobile">
-              {[...links, { href: "/track-order", label: "Track order" }, { href: "/account", label: "Account" }].map((link) => (
+              {[...links, { href: "/account", label: "Account" }].map((link) => (
                 <Link key={link.href} href={link.href} className="py-3" onClick={() => setMenu(false)}>{link.label}</Link>
               ))}
             </nav>

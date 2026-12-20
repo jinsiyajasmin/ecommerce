@@ -17,7 +17,6 @@ export async function SiteFooter({ settings, categories }: { settings: SettingsM
     ["Pinterest", settings.pinterestUrl],
   ].filter((entry): entry is [string, string] => Boolean(entry[1]));
   const help = [
-    ["/track-order", "Track an order"],
     ["/shipping", "Shipping"],
     ["/returns", "Returns"],
     ["/contact", "Contact"],

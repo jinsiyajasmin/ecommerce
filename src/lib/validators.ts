@@ -153,11 +153,6 @@ export const settingsSchema = z.object({
   footerAbout: z.string().trim().min(10).max(500),
 });
 
-export const trackSchema = z.object({
-  orderNumber: z.string().trim().min(6).max(40),
-  phone: z.string().trim().min(10).max(20),
-});
-
 export type ProductInput = z.infer<typeof productSchema>;
 export type CategoryInput = z.infer<typeof categorySchema>;
 export type SettingsInput = z.infer<typeof settingsSchema>;
