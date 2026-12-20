@@ -68,6 +68,8 @@ Upload stores files in this order:
 2. Netlify Blobs (store `aurelle-images`) when the app is running on Netlify
 3. `public/uploads` during local development
 
+Vercel has no built-in option here, so uploads need Cloudinary there. Each photo can be up to 4 MB.
+
 The database stores the image URL and a storage id, not the file bytes. Uploaded images are the ones shown on the storefront. The sample bottle artwork in `public/juices` is drawn by `node scripts/generate-juice-art.mjs` and is only for the initial seed. `public/pickles` holds pictures from the earlier pickle catalogue, kept so databases that still use them do not show broken images.
 
 ## Deploying on Netlify
@@ -94,12 +96,33 @@ Use the connection string from the Netlify database dashboard. Do not commit it.
 
 Preview databases are branched by Netlify. A preview deploy can overwrite blob objects that share keys with production if both use the same blob store. Prefer Cloudinary when previews and production must keep separate image files.
 
+## Deploying on Vercel
+
+`vercel.json` sets the build command (`npm run build:deploy`, the same steps as Netlify) and the security headers.
+
+1. Create a Postgres database, for example Neon from the Vercel Marketplace. Choose a region close to your customers, and set the project's function region to match.
+2. Create a Cloudinary account for photo uploads.
+3. Import the Git repository in Vercel, and add these environment variables before the first deploy:
+
+| Variable | Value |
+| --- | --- |
+| `DATABASE_URL` | Database address. Neon sets this and `DATABASE_URL_UNPOOLED` for you. |
+| `AUTH_SECRET` | Output of `openssl rand -base64 32` |
+| `NEXT_PUBLIC_SITE_URL` | Your public address. If unset, the Vercel production address is used. |
+| `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` | The first admin account. The password needs at least 8 characters. |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Photo uploads |
+
+Every build applies migrations and runs the seed, preview builds included. Give previews their own database rather than the production one.
+
+A new database starts with the sample juices. Orders, settings, and photos from another host are not copied. Photos stored in Netlify Blobs use `/api/media/` addresses that only work on Netlify, so upload them again after moving.
+
 ## Scripts
 
 | Script | Purpose |
 | --- | --- |
 | `npm run dev` | Local development |
 | `npm run build` | Generate the Prisma client and build |
+| `npm run build:deploy` | Migrate, seed, and build, as hosts do |
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |

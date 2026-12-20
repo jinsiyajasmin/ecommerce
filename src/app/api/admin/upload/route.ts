@@ -1,6 +1,6 @@
 import { getCurrentAdmin } from "@/lib/auth";
 import { assertRateLimit, clientKey } from "@/lib/rate-limit";
-import { storeImage } from "@/lib/storage";
+import { storeImage, UploadError } from "@/lib/storage";
 
 function sameOrigin(request: Request) {
   const origin = request.headers.get("origin");
@@ -33,8 +33,8 @@ export async function POST(request: Request) {
     for (const file of files) images.push(await storeImage(file, folder));
     return Response.json({ images });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Could not upload the image.";
-    const safe = message.includes("5 MB") || message.includes("JPG") || message.includes("folder") ? message : "Could not upload the image.";
-    return Response.json({ error: safe }, { status: 400 });
+    if (error instanceof UploadError) return Response.json({ error: error.message }, { status: 400 });
+    console.error(error);
+    return Response.json({ error: "Could not upload the image." }, { status: 500 });
   }
 }

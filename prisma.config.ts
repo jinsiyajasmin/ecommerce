@@ -1,7 +1,8 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
-const url = process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
+// Migrations need a direct connection. Neon on Vercel provides one as DATABASE_URL_UNPOOLED.
+const url = process.env.NETLIFY_DB_URL || process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
 
 export default defineConfig({
   schema: "prisma/schema.prisma",

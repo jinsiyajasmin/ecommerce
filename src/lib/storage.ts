@@ -1,6 +1,9 @@
 import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { getStore } from "@netlify/blobs";
+import { MAX_UPLOAD_BYTES } from "@/lib/upload-limit";
+
+export class UploadError extends Error {}
 
 export type StoredImage = {
   url: string;
@@ -10,7 +13,7 @@ export type StoredImage = {
 const FOLDERS = new Set(["products", "categories", "settings"]);
 
 export function assertFolder(folder: string) {
-  if (!FOLDERS.has(folder)) throw new Error("Unknown upload folder");
+  if (!FOLDERS.has(folder)) throw new UploadError("Unknown upload folder");
   return folder;
 }
 
@@ -31,24 +34,27 @@ function sniff(buffer: Buffer): { ext: string; mime: string } | null {
   return null;
 }
 
-export function storageBackend(): "cloudinary" | "blob" | "local" {
+export function storageBackend(): "cloudinary" | "blob" | "local" | "none" {
   if (process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET) {
     return "cloudinary";
   }
   if (process.env.NETLIFY || process.env.NETLIFY_BLOBS_CONTEXT) return "blob";
+  // Vercel cannot keep files written by the app.
+  if (process.env.VERCEL) return "none";
   return "local";
 }
 
 export async function storeImage(file: File, folderInput: string): Promise<StoredImage> {
   const folder = assertFolder(folderInput);
-  if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
-    throw new Error("Each image must be under 5 MB.");
+  if (file.size <= 0 || file.size > MAX_UPLOAD_BYTES) {
+    throw new UploadError("Each image must be under 4 MB.");
   }
   const buffer = Buffer.from(await file.arrayBuffer());
   const kind = sniff(buffer);
-  if (!kind) throw new Error("Upload a JPG, PNG, WEBP, or AVIF image.");
+  if (!kind) throw new UploadError("Upload a JPG, PNG, WEBP, or AVIF image.");
 
   const backend = storageBackend();
+  if (backend === "none") throw new UploadError("Photo storage is not set up. Add the three Cloudinary keys to your hosting settings, then redeploy.");
   if (backend === "cloudinary") return uploadCloudinary(buffer, kind.mime, folder);
   if (backend === "blob") return uploadBlob(buffer, kind, folder);
   return uploadLocal(buffer, kind, folder);
@@ -115,6 +121,8 @@ export async function removeStoredImage(publicId: string | null | undefined) {
 
 export async function readBlob(key: string) {
   if (!/^(products|categories|settings)\/[a-zA-Z0-9-]+\.(jpg|png|webp|avif)$/.test(key)) return null;
+  // Netlify Blobs is only reachable on Netlify.
+  if (process.env.VERCEL) return null;
   const entry = await getStore("aurelle-images").getWithMetadata(key, { type: "arrayBuffer" });
   if (!entry || !entry.data) return null;
   const contentType = typeof entry.metadata?.contentType === "string" ? entry.metadata.contentType : "image/jpeg";
