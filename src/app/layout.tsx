@@ -17,7 +17,7 @@ const heading = Baloo_Chettan_2({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: "Just Juices", template: "%s · Just Juices" },
-  description: "Fruit and vegetable juices in 250 ml bottles, delivered across India.",
+  description: "Fruit juices in 250 ml bottles, delivered across India.",
   openGraph: { type: "website", siteName: "Just Juices", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
 };

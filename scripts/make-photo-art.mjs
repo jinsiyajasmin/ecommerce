@@ -125,9 +125,9 @@ async function combo(names, name) {
 await combo(["watermelon", "orange", "pineapple"], "combo-fruit");
 await combo(["mango", "orange", "pineapple"], "combo-party");
 await combo(["mango", "watermelon", "orange"], "category-combos");
+await combo(["grape", "guava", "pineapple"], "category-fruit");
 
 // Banner: the photo as supplied, trimmed of empty floor and sky.
 const banner = sharp(BANNER).extract({ left: 0, top: 150, width: 736, height: 1050 });
 await banner.clone().resize(880, null, { kernel: "lanczos3" }).sharpen({ sigma: 0.5 }).webp({ quality: 86 }).toFile(`${OUT}/hero.webp`);
-await save(await square(sharp(await sharp(BANNER).extract({ left: 0, top: 200, width: 736, height: 900 }).png().toBuffer()), 900), "category-fruit");
 console.log("done");

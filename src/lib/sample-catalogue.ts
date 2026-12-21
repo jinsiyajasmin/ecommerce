@@ -10,8 +10,7 @@ export const art = (name: string) => (PHOTOS.includes(name) ? photo(name) : draw
 
 export const sampleCategories = [
   { name: "Fruit Juices", slug: "fruit-juices", image: art("category-fruit"), description: "Orange, mango, watermelon, and other single-fruit bottles." },
-  { name: "Veggie Blends", slug: "veggie-blends", image: art("category-veggie"), description: "Carrot, beetroot, cucumber, and mint, mixed with fruit." },
-  { name: "Combos", slug: "juice-combos", image: art("category-combos"), description: "Two, three, or six bottles together, for less than buying them one by one." },
+  { name: "Combos", slug: "juice-combos", image: art("category-combos"), description: "Three or six bottles together, for less than buying them one by one." },
 ];
 
 export type SampleProduct = {
@@ -42,12 +41,7 @@ export const sampleProducts: SampleProduct[] = [
   { name: "Guava Juice", slug: "guava-juice", sku: "JUC-GUAVA", category: "fruit-juices", image: "guava", sellingPrice: 99, featured: true, short: "Pink guava, smooth and lightly sweet.", description: "Pink guava blended smooth with a squeeze of lime. Try it with a pinch of chilli salt.", ingredients: "Guava pulp, water, lime juice." },
   { name: "Kiwi Juice", slug: "kiwi-juice", sku: "JUC-KIWI", category: "fruit-juices", image: "kiwi", sellingPrice: 129, featured: true, short: "Green, tangy, and bright.", description: "Ripe kiwi blended and strained, with a little apple to soften the tang.", ingredients: "Kiwi, apple juice." },
   { name: "Mixed Berry Juice", slug: "mixed-berry-juice", sku: "JUC-MIXED-BERRY", category: "fruit-juices", image: "mixed-berry", sellingPrice: 149, short: "Strawberry, blueberry, and raspberry.", description: "A dark, berry-rich juice. Tart at first and sweet at the end.", ingredients: "Strawberry, blueberry, raspberry, apple juice." },
-  { name: "Lime Mint Juice", slug: "lime-mint-juice", sku: "JUC-LIME-MINT", category: "veggie-blends", image: "lime-mint", sellingPrice: 79, short: "Sharp lime with fresh mint.", description: "Lime and mint with a little sugar and a pinch of salt. Serve it very cold.", ingredients: "Water, lime juice, sugar, mint, salt." },
-  { name: "Carrot Orange Juice", slug: "carrot-orange-juice", sku: "JUC-CARROT-ORANGE", category: "veggie-blends", image: "carrot-orange", sellingPrice: 109, short: "Earthy carrot, lifted by orange.", description: "Half carrot, half orange, with a little ginger at the end.", ingredients: "Carrot juice, orange juice, ginger juice." },
-  { name: "Beetroot Apple Juice", slug: "beetroot-apple-juice", sku: "JUC-BEETROOT-APPLE", category: "veggie-blends", image: "beetroot-apple", sellingPrice: 119, short: "Earthy beetroot sweetened with apple.", description: "Beetroot with enough apple to round it off, and a squeeze of lemon.", ingredients: "Beetroot juice, apple juice, lemon juice." },
-  { name: "Green Apple Cucumber Juice", slug: "green-apple-cucumber-juice", sku: "JUC-GREEN", category: "veggie-blends", image: "green-apple-cucumber", sellingPrice: 109, short: "Crisp, green, and not too sweet.", description: "Green apple and cucumber with mint. The least sweet bottle here.", ingredients: "Green apple juice, cucumber juice, lemon juice, mint." },
   { name: "Fruit Trio", slug: "fruit-trio", sku: "JUC-COMBO-FRUIT", category: "juice-combos", image: "combo-fruit", pack: "3 × 250 ml", sellingPrice: 259, originalPrice: 287, featured: true, short: "Watermelon, orange, and pineapple.", description: "One bottle each of watermelon, orange, and pineapple juice.", ingredients: "See the watermelon, orange, and pineapple juices for ingredients." },
-  { name: "Veggie Duo", slug: "veggie-duo", sku: "JUC-COMBO-VEGGIE", category: "juice-combos", image: "combo-veggie", pack: "2 × 250 ml", sellingPrice: 209, originalPrice: 228, short: "Carrot orange and beetroot apple.", description: "One bottle each of carrot orange and beetroot apple juice.", ingredients: "See the carrot orange and beetroot apple juices for ingredients." },
   { name: "Party Pack", slug: "party-pack", sku: "JUC-COMBO-PARTY", category: "juice-combos", image: "combo-party", pack: "6 × 250 ml", sellingPrice: 549, originalPrice: 614, short: "Two each of mango, orange, and pineapple.", description: "Six bottles: two mango, two orange, and two pineapple.", ingredients: "See the mango, orange, and pineapple juices for ingredients." },
 ];
 

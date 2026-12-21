@@ -1,6 +1,6 @@
 export const DEFAULT_SETTINGS = {
   storeName: "Just Juices",
-  storeDescription: "Fruit and vegetable juices in 250 ml bottles, delivered across India.",
+  storeDescription: "Fruit juices in 250 ml bottles, delivered across India.",
   logoUrl: null as string | null,
   contactEmail: "hello@aurelle.store",
   phone: "+91 80 4567 1200",
@@ -9,14 +9,14 @@ export const DEFAULT_SETTINGS = {
   announcementEnabled: true,
   heroImageUrl: "/juices/photos/hero.webp",
   heroHeading: "Fruit juice, by the bottle",
-  heroDescription: "Orange, mango, watermelon, lime mint and more. Order today and pay when it reaches your door.",
+  heroDescription: "Orange, mango, watermelon, guava and more. Order today and pay when it reaches your door.",
   heroPrimaryLabel: "Shop juices",
   heroPrimaryHref: "/shop",
   heroSecondaryLabel: "See combos",
   heroSecondaryHref: "/categories/juice-combos",
   promoImageUrl: "/juices/photos/category-combos.webp",
   promoHeading: "Can’t pick one?",
-  promoDescription: "Combo packs put two, three or six bottles together for less than buying them one by one.",
+  promoDescription: "Combo packs put three or six bottles together for less than buying them one by one.",
   promoButtonLabel: "Shop combos",
   promoButtonHref: "/categories/juice-combos",
   shippingFee: 50,
@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS = {
   instagramUrl: "https://instagram.com",
   facebookUrl: "",
   pinterestUrl: "",
-  footerAbout: "Fruit and vegetable juices, bottled in 250 ml and delivered across India.",
+  footerAbout: "Fruit juices, bottled in 250 ml and delivered across India.",
 };
 
 export const SHIPPING_COPY =

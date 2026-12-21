@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "All juices",
-  description: "Fruit juices, veggie blends, and combo packs.",
+  description: "Fruit juices and combo packs.",
   alternates: { canonical: "/shop" },
 };
 

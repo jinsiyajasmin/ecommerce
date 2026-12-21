@@ -8,7 +8,7 @@ import type { CategoryModel, ProductDetailModel, SettingsModel } from "@/types/c
 export const sampleSettings: SettingsModel = {
   ...DEFAULT_SETTINGS,
   announcement: "Preview: online ordering is not open yet",
-  heroDescription: "Orange, mango, watermelon, lime mint and more. Have a look around; online ordering is not open yet.",
+  heroDescription: "Orange, mango, watermelon, guava and more. Have a look around; online ordering is not open yet.",
 };
 
 export const sampleCategoryModels: CategoryModel[] = sampleCategories.map((category, index) => ({

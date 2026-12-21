@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductGrid } from "@/components/store/product-card";
 import { MediaImage } from "@/components/store/media-image";
-import { getActiveCategories, getFeaturedProducts, getSettings } from "@/lib/catalog";
+import { getFeaturedProducts, getSettings } from "@/lib/catalog";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
@@ -13,9 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, categories, featured] = await Promise.all([
+  const [settings, featured] = await Promise.all([
     getSettings(),
-    getActiveCategories(),
     getFeaturedProducts(),
   ]);
 
@@ -37,20 +36,6 @@ export default async function HomePage() {
           <div className="relative mx-auto aspect-[7/10] w-full max-w-[440px] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_5%,black_88%,transparent),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
             <MediaImage src={settings.heroImageUrl} alt="" priority sizes="(min-width: 440px) 440px, 100vw" />
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pt-14 md:px-8">
-        <h2 className="font-display text-3xl">Collections</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          {categories.map((category) => (
-            <Link key={category.id} href={`/categories/${category.slug}`} className="group flex items-center gap-4 sm:block">
-              <div className="relative aspect-square w-28 shrink-0 overflow-hidden rounded-xl bg-muted sm:w-full">
-                <MediaImage src={category.imageUrl} alt="" sizes="(min-width: 640px) 33vw, 112px" className="transition duration-500 group-hover:scale-[1.03]" />
-              </div>
-              <p className="text-lg font-semibold group-hover:underline sm:mt-3">{category.name} <span aria-hidden>→</span></p>
-            </Link>
-          ))}
         </div>
       </section>
 
