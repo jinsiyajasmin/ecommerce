@@ -5,7 +5,7 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import { variantSku } from "../src/lib/commerce";
 import { databaseUrl } from "../src/lib/database-url";
 import { DEFAULT_SETTINGS, SHIPPING_COPY } from "../src/lib/defaults";
-import { art, SAMPLE_STOCK, sampleCategories as categories, sampleDetails, sampleProducts as products, sampleSize } from "../src/lib/sample-catalogue";
+import { art, drawn, photo, PHOTOS, SAMPLE_STOCK, sampleCategories as categories, sampleDetails, sampleProducts as products, sampleSize } from "../src/lib/sample-catalogue";
 
 const connectionString = databaseUrl();
 if (!connectionString) {
@@ -65,6 +65,15 @@ async function main() {
 
   // Carry the rename to databases still using the earlier sample name. A name set in the admin is left alone.
   await prisma.storeSettings.updateMany({ where: { storeName: "Aurelle Juices" }, data: { storeName: DEFAULT_SETTINGS.storeName } });
+
+  // Swap the earlier drawn sample pictures for the photos. Pictures chosen in the admin are left alone.
+  for (const name of PHOTOS) {
+    const [from, to] = [drawn(name), photo(name)];
+    await prisma.productImage.updateMany({ where: { url: from }, data: { url: to } });
+    await prisma.category.updateMany({ where: { imageUrl: from }, data: { imageUrl: to } });
+    await prisma.storeSettings.updateMany({ where: { heroImageUrl: from }, data: { heroImageUrl: to } });
+    await prisma.storeSettings.updateMany({ where: { promoImageUrl: from }, data: { promoImageUrl: to } });
+  }
 
   if (replace || (await prisma.category.count()) === 0) await seedCatalogue();
 

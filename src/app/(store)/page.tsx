@@ -21,18 +21,21 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="overflow-hidden bg-accent">
-        <div className="mx-auto grid max-w-6xl items-center lg:grid-cols-[2fr_3fr]">
-          <div className="px-4 pb-6 pt-10 md:px-8 lg:py-16">
-            <h1 className="font-display text-5xl leading-[1.05] md:text-6xl">{settings.heroHeading}</h1>
-            <p className="mt-4 max-w-md text-lg leading-8">{settings.heroDescription}</p>
+      {/* The background matches the banner photo's backdrop so the picture blends in. */}
+      <section className="relative overflow-hidden bg-[#f5f4f2]">
+        <div aria-hidden className="pointer-events-none absolute -left-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-accent/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-48 right-0 h-[30rem] w-[30rem] rounded-full bg-primary/10 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-2 lg:grid-cols-2">
+          <div className="px-4 pb-4 pt-10 md:px-8 lg:py-20">
+            <h1 className="max-w-xl font-display text-5xl leading-[1.05] md:text-6xl">{settings.heroHeading}</h1>
+            <p className="mt-5 max-w-md text-lg leading-8 text-foreground/80">{settings.heroDescription}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href={settings.heroPrimaryHref} className="inline-flex h-12 items-center rounded-lg bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary/90">{settings.heroPrimaryLabel}</Link>
               <Link href={settings.heroSecondaryHref} className="inline-flex h-12 items-center rounded-lg border border-foreground px-6 font-semibold hover:bg-foreground hover:text-white">{settings.heroSecondaryLabel}</Link>
             </div>
           </div>
-          <div className="relative aspect-[13/10] lg:[mask-image:linear-gradient(to_right,transparent,black_18%,black_88%,transparent)]">
-            <MediaImage src={settings.heroImageUrl} alt="" priority sizes="(min-width: 1024px) 690px, 100vw" />
+          <div className="relative mx-auto aspect-[7/10] w-full max-w-[440px] [mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_5%,black_88%,transparent),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+            <MediaImage src={settings.heroImageUrl} alt="" priority sizes="(min-width: 440px) 440px, 100vw" />
           </div>
         </div>
       </section>
