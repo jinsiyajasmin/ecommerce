@@ -238,7 +238,7 @@ export async function getShopFacets() {
       _max: { sellingPrice: true },
     }),
   ]);
-  const sizes = [...new Set(variants.map((variant) => variant.size).filter(Boolean))].sort();
+  const sizes = [...new Set(variants.map((variant) => variant.size).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const colors = new Map<string, string | null>();
   for (const variant of variants) {
     if (variant.color && !colors.has(variant.color)) colors.set(variant.color, variant.colorHex);

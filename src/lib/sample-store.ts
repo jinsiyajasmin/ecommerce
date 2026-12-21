@@ -52,7 +52,7 @@ export function sampleFacets() {
   const prices = sampleProductModels.map((product) => product.sellingPrice);
   return {
     categories: sampleCategoryModels.map(({ name, slug, department }) => ({ name, slug, department })),
-    sizes: [...new Set(sampleProductModels.flatMap((product) => product.variants.map((variant) => variant.size)))].sort(),
+    sizes: [...new Set(sampleProductModels.flatMap((product) => product.variants.map((variant) => variant.size)))].sort((a, b) => a.localeCompare(b)),
     colors: [] as { name: string; hex: string | null }[],
     minPrice: Math.min(...prices),
     maxPrice: Math.max(...prices),

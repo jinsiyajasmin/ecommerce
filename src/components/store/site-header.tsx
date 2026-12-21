@@ -82,7 +82,7 @@ export function SiteHeader({ settings, categories }: { settings: SettingsModel; 
           <Dialog.Content aria-describedby={undefined} className="fixed left-1/2 top-24 z-50 w-[min(100%-2rem,36rem)] -translate-x-1/2 rounded-xl bg-white p-6 focus:outline-none">
             <Dialog.Title className="font-display text-2xl">Search juices</Dialog.Title>
             <form action="/shop" className="mt-4 flex gap-2">
-              <input name="q" autoFocus aria-label="Search juices" placeholder="Mango, orange, beetroot" className="h-12 min-w-0 flex-1 rounded-lg border border-border px-3 outline-none focus:border-foreground" />
+              <input name="q" aria-label="Search juices" placeholder="Mango, orange, beetroot" className="h-12 min-w-0 flex-1 rounded-lg border border-border px-3 outline-none focus:border-foreground" />
               <button type="submit" className="h-12 rounded-lg bg-primary px-5 font-semibold text-primary-foreground">Search</button>
             </form>
           </Dialog.Content>
