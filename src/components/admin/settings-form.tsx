@@ -89,8 +89,6 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.announcementEnabled} onChange={(event) => set("announcementEnabled", event.target.checked)} /> Show announcement bar</label>
       <Field label="Logo"><ImageUploader multiple={false} folder="settings" images={form.logoUrl ? [{ url: form.logoUrl, publicId: form.logoPublicId }] : []} onChange={(images) => { set("logoUrl", images[0]?.url ?? ""); set("logoPublicId", images[0]?.publicId ?? null); }} /></Field>
       <Field label="Hero image"><ImageUploader multiple={false} folder="settings" images={form.heroImageUrl ? [{ url: form.heroImageUrl, publicId: form.heroImagePublicId }] : []} onChange={(images) => { set("heroImageUrl", images[0]?.url ?? ""); set("heroImagePublicId", images[0]?.publicId ?? null); }} /></Field>
-      <Field label="Hero heading"><Input value={form.heroHeading} onChange={(event) => set("heroHeading", event.target.value)} /></Field>
-      <Field label="Hero description"><Textarea value={form.heroDescription} onChange={(event) => set("heroDescription", event.target.value)} /></Field>
       <div className="grid gap-4 md:grid-cols-2">
         <Field label="Primary button"><Input value={form.heroPrimaryLabel} onChange={(event) => set("heroPrimaryLabel", event.target.value)} /></Field>
         <Field label="Primary link"><Input value={form.heroPrimaryHref} onChange={(event) => set("heroPrimaryHref", event.target.value)} /></Field>

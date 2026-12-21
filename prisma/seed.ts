@@ -5,7 +5,7 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import { variantSku } from "../src/lib/commerce";
 import { databaseUrl } from "../src/lib/database-url";
 import { DEFAULT_SETTINGS, SHIPPING_COPY } from "../src/lib/defaults";
-import { art, drawn, photo, PHOTOS, SAMPLE_STOCK, sampleCategories as categories, sampleDetails, sampleProducts as products, sampleSize } from "../src/lib/sample-catalogue";
+import { art, drawn, photo, PHOTOS, SAMPLE_STOCK, sampleCategories as categories, sampleDetails, sampleProducts as products, sampleSizes } from "../src/lib/sample-catalogue";
 
 const connectionString = databaseUrl();
 if (!connectionString) {
@@ -26,7 +26,7 @@ async function seedCatalogue() {
   }
   // Listings show the newest first, so create the last product first.
   for (const product of [...products].reverse()) {
-    const size = sampleSize(product);
+    const sizes = sampleSizes(product);
     await prisma.product.create({
       data: {
         name: product.name,
@@ -39,13 +39,20 @@ async function seedCatalogue() {
         categoryId: ids.get(product.category)!,
         sellingPrice: product.sellingPrice,
         originalPrice: product.originalPrice ?? null,
-        stockQuantity: SAMPLE_STOCK,
+        stockQuantity: SAMPLE_STOCK * sizes.length,
         isFeatured: Boolean(product.featured),
         isBestseller: Boolean(product.best),
         metaTitle: product.name,
         metaDescription: product.short,
         images: { create: [{ url: art(product.image), alt: `${product.name} bottle`, sortOrder: 0, isPrimary: true }] },
-        variants: { create: [{ size, sku: variantSku(product.sku, size, ""), stockQuantity: SAMPLE_STOCK }] },
+        variants: {
+          create: sizes.map(({ size, price }) => ({
+            size,
+            sku: variantSku(product.sku, size, ""),
+            stockQuantity: SAMPLE_STOCK,
+            priceOverride: price === product.sellingPrice ? null : price,
+          })),
+        },
       },
     });
   }

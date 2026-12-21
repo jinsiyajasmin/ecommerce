@@ -1,6 +1,6 @@
 export const DEFAULT_SETTINGS = {
   storeName: "Just Juices",
-  storeDescription: "Fruit juices in 250 ml bottles, delivered across India.",
+  storeDescription: "Fruit juices in 250 ml and 1 L bottles, delivered across India.",
   logoUrl: null as string | null,
   contactEmail: "hello@aurelle.store",
   phone: "+91 80 4567 1200",
@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS = {
   instagramUrl: "https://instagram.com",
   facebookUrl: "",
   pinterestUrl: "",
-  footerAbout: "Fruit juices, bottled in 250 ml and delivered across India.",
+  footerAbout: "Fruit juices, bottled in 250 ml and 1 L and delivered across India.",
 };
 
 export const SHIPPING_COPY =

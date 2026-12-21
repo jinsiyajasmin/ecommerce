@@ -1,6 +1,6 @@
 import { PAGE_SIZE, variantSku, type ShopQuery } from "@/lib/commerce";
 import { DEFAULT_SETTINGS, SHIPPING_COPY } from "@/lib/defaults";
-import { art, SAMPLE_STOCK, sampleCategories, sampleDetails, sampleProducts, sampleSize } from "@/lib/sample-catalogue";
+import { art, SAMPLE_STOCK, sampleCategories, sampleDetails, sampleProducts, sampleSizes } from "@/lib/sample-catalogue";
 import type { CategoryModel, ProductDetailModel, SettingsModel } from "@/types/catalog";
 
 // Read-only stand-in for the catalogue queries, used when no database is connected.
@@ -8,7 +8,6 @@ import type { CategoryModel, ProductDetailModel, SettingsModel } from "@/types/c
 export const sampleSettings: SettingsModel = {
   ...DEFAULT_SETTINGS,
   announcement: "Preview: online ordering is not open yet",
-  heroDescription: "Orange, mango, watermelon, guava and more. Have a look around; online ordering is not open yet.",
 };
 
 export const sampleCategoryModels: CategoryModel[] = sampleCategories.map((category, index) => ({
@@ -22,7 +21,7 @@ export const sampleCategoryModels: CategoryModel[] = sampleCategories.map((categ
 }));
 
 export const sampleProductModels: ProductDetailModel[] = sampleProducts.map((product) => {
-  const size = sampleSize(product);
+  const sizes = sampleSizes(product);
   return {
     id: product.slug,
     name: product.name,
@@ -34,15 +33,21 @@ export const sampleProductModels: ProductDetailModel[] = sampleProducts.map((pro
     isBestseller: Boolean(product.best),
     isFeatured: Boolean(product.featured),
     images: [{ id: product.slug, url: art(product.image), alt: `${product.name} bottle`, isPrimary: true, sortOrder: 0 }],
-    variants: [
-      { id: product.slug, size, color: "", colorHex: null, stockQuantity: SAMPLE_STOCK, sku: variantSku(product.sku, size, ""), unitPrice: product.sellingPrice },
-    ],
+    variants: sizes.map(({ size, price }, index) => ({
+      id: index ? `${product.slug}-${index}` : product.slug,
+      size,
+      color: "",
+      colorHex: null,
+      stockQuantity: SAMPLE_STOCK,
+      sku: variantSku(product.sku, size, ""),
+      unitPrice: price,
+    })),
     category: { name: sampleCategories.find((category) => category.slug === product.category)!.name, slug: product.category },
     shortDescription: product.short,
     description: product.description,
     details: sampleDetails(product),
     shippingInfo: SHIPPING_COPY,
-    stockQuantity: SAMPLE_STOCK,
+    stockQuantity: SAMPLE_STOCK * sizes.length,
     metaTitle: product.name,
     metaDescription: product.short,
   };

@@ -34,10 +34,12 @@ function cartLine(product: ProductCardModel, variant: VariantModel, quantity: nu
   };
 }
 
+const byPrice = (variants: VariantModel[]) => [...variants].sort((a, b) => a.unitPrice - b.unitPrice);
+
 export function PurchaseControls({ product }: { product: ProductCardModel }) {
   const { addItem } = useCart();
   const router = useRouter();
-  const sizes = useMemo(() => [...new Set(product.variants.map((variant) => variant.size).filter(Boolean))], [product.variants]);
+  const sizes = useMemo(() => [...new Set(byPrice(product.variants).map((variant) => variant.size).filter(Boolean))], [product.variants]);
   const colors = useMemo(() => {
     const map = new Map<string, string | null>();
     for (const variant of product.variants) {
@@ -45,7 +47,7 @@ export function PurchaseControls({ product }: { product: ProductCardModel }) {
     }
     return [...map.entries()].map(([name, hex]) => ({ name, hex }));
   }, [product.variants]);
-  const [size, setSize] = useState(sizes.length === 1 ? sizes[0] : "");
+  const [size, setSize] = useState(() => byPrice(product.variants).find((variant) => variant.stockQuantity > 0)?.size ?? sizes[0] ?? "");
   const [color, setColor] = useState(colors.length === 1 ? colors[0].name : "");
   const [quantity, setQuantity] = useState(1);
   const [message, setMessage] = useState<{ type: "error" | "success"; text: string } | null>(null);
@@ -104,7 +106,7 @@ export function PurchaseControls({ product }: { product: ProductCardModel }) {
       </div>
       {sizes.length > 1 ? (
         <div className="mt-6">
-          <p className="text-sm font-semibold text-muted-foreground">Pack size</p>
+          <p className="text-sm font-semibold text-muted-foreground">Size</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {sizes.map((option) => (
               <button
@@ -114,7 +116,7 @@ export function PurchaseControls({ product }: { product: ProductCardModel }) {
                 onClick={() => { setSize(option); setMessage(null); }}
                 className={`h-10 min-w-10 rounded-lg border px-3 text-sm disabled:opacity-30 ${size === option ? "border-foreground bg-primary text-primary-foreground" : "border-border"}`}
               >
-                {option}
+                {option}{colors.length ? null : ` · ${formatInr(byPrice(product.variants).find((variant) => variant.size === option)!.unitPrice)}`}
               </button>
             ))}
           </div>
@@ -162,6 +164,7 @@ export function PurchaseControls({ product }: { product: ProductCardModel }) {
 export function ProductCard({ product }: { product: ProductCardModel }) {
   const { addItem } = useCart();
   const single = product.variants.length === 1 ? product.variants[0] : null;
+  const sizes = !single && product.variants.every((variant) => variant.size && !variant.color) ? byPrice(product.variants) : [];
   const soldOut = product.variants.every((variant) => variant.stockQuantity < 1);
 
   function add() {
@@ -180,19 +183,30 @@ export function ProductCard({ product }: { product: ProductCardModel }) {
         <h3 className="mt-2 font-semibold leading-snug group-hover:underline">{product.name}</h3>
         {single?.size ? <p className="mt-0.5 text-sm text-muted-foreground">{single.size}</p> : null}
       </Link>
+      {sizes.length ? (
+        <ul className="mb-3 mt-1 space-y-0.5">
+          {sizes.map((variant) => (
+            <li key={variant.id} className="flex justify-between gap-2">
+              <span className="text-muted-foreground">{variant.size}</span>
+              <span className="font-semibold">{formatInr(variant.unitPrice)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
       <p className="mb-3 mt-1 flex flex-wrap gap-x-2">
         <span className="font-semibold">{formatInr(single?.unitPrice ?? product.sellingPrice)}</span>
         {product.originalPrice && product.originalPrice > product.sellingPrice ? (
           <span className="text-muted-foreground line-through">{formatInr(product.originalPrice)}</span>
         ) : null}
       </p>
+      )}
       <div className="mt-auto">
         {single || soldOut ? (
           <Button type="button" variant="outline" className="w-full" onClick={add} disabled={soldOut} aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to cart`}>
             {soldOut ? "Sold out" : "Add to cart"}
           </Button>
         ) : (
-          <Button asChild variant="outline" className="w-full"><Link href={`/products/${product.slug}`}>Choose options</Link></Button>
+          <Button asChild variant="outline" className="w-full"><Link href={`/products/${product.slug}`}>{sizes.length ? "Choose size" : "Choose options"}</Link></Button>
         )}
       </div>
     </article>
